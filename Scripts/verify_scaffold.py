@@ -21,6 +21,7 @@ REQUIRED_FILES = [
     "docs/ARCHITECTURE.md",
     "docs/MILESTONES.md",
     "docs/tasks.md",
+    "docs/CORES.md",
     "docs/LICENSING.md",
     "Scripts/verify_scaffold.py",
     "ProjectRetro/App/DependencyContainer.swift",

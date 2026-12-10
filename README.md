@@ -64,6 +64,7 @@ Checks that required files exist and are non-empty, that the core models and ser
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modules, data models, service boundaries, emulation/source design, iOS constraints.
 - [docs/MILESTONES.md](docs/MILESTONES.md) — eight-phase plan, prototype 0.1, 1.0 definition of done, risks.
 - [docs/tasks.md](docs/tasks.md) — task list, blocked work, and open decisions needing user input.
+- [docs/CORES.md](docs/CORES.md) — candidate core/emulator registry (documentation only, no binaries).
 
 ## Deliberately not implemented
 
