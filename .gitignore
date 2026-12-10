@@ -1,0 +1,47 @@
+# macOS / Xcode
+.DS_Store
+*.xcuserstate
+*.xcuserdatad
+xcuserdata/
+DerivedData/
+build/
+*.build/
+*.ipa
+*.dSYM/
+*.dSYM.zip
+*.xcarchive
+
+# Xcode shared workspace data
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Swift Package / compiler outputs
+.build/
+.swiftpm/
+*.swiftmodule
+*.o
+*.a
+*.so
+
+# Signing / secrets (never commit)
+*.p8
+*.cer
+*.p12
+*.mobileprovision
+*.provisionprofile
+Secrets.xcconfig
+Config/Secrets.xcconfig
+
+# User game data / media (never commit)
+RomLibrary/
+Downloads/
+*.rom
+*.iso
+*.chd
+*.sav
+*.state
+*.srm
+
+# Editor / OS noise
+*.swp
+*~
