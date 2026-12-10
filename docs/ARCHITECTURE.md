@@ -4,7 +4,7 @@
 
 Project Retro is one native iOS app that behaves like a dedicated gaming console: a customizable home menu, a game library, discovery sources, an embedded emulation platform, a local music player, and an in-app widget framework.
 
-It is not a launcher for separately installed emulator apps, and it cannot replace the Home Screen or install other apps. Emulation is bundled/integrated; where a core or emulator app cannot run, the rest of the app must still work.
+It is not a collection of separately installed emulator apps, and it cannot replace the Home Screen or install other apps. Cores are bundled/integrated where possible; where a full emulator app is used instead, Project Retro launches it through an `EmulatorAdapter` and hands off the file. Either way, where a core or emulator app cannot run, the rest of the app must still work.
 
 **Principles:** native first (SwiftUI/AVFoundation/FileManager), modular (consoles, cores, sources, themes, widgets, music are separate modules), local-first (offline library/settings, no account required, no telemetry by default), extensible (new sources/systems without rewrites), and declarative customization (layout presets control structure; theme JSON controls appearance; they combine independently).
 
@@ -15,7 +15,7 @@ ProjectRetro/
 ├── App/            app entry (later), composition root, dependency container, app configuration
 ├── Core/           errors, logging, networking, file storage, database, domain models
 ├── Features/       Home, Library, Discover, Emulator, Music, Widgets, Settings
-│                   (view models/UI; intentionally empty of UI until skill.md arrives)
+│                   (IDs only; no view models or UI until skill.md arrives)
 ├── Emulation/      CoreAPI (model/runtime/adapter), CoreManager, Runtime, SaveStates, Cores
 ├── Sources/        SourceAPI (models/protocols/manager), BuiltIn, Custom, Parsers
 ├── Themes/         ThemeEngine (Theme), LayoutEngine (HomeLayout), Presets, DefaultThemes

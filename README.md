@@ -65,6 +65,7 @@ Checks that required files exist and are non-empty, that the core models and ser
 - [docs/MILESTONES.md](docs/MILESTONES.md) — eight-phase plan, prototype 0.1, 1.0 definition of done, risks.
 - [docs/tasks.md](docs/tasks.md) — task list, blocked work, and open decisions needing user input.
 - [docs/CORES.md](docs/CORES.md) — candidate core/emulator registry (documentation only, no binaries).
+- [docs/LICENSING.md](docs/LICENSING.md) — third-party/core licensing and game-content rules.
 
 ## Deliberately not implemented
 
