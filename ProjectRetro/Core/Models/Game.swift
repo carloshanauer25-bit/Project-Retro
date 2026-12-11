@@ -4,11 +4,14 @@ import Foundation
 ///
 /// Game identity is separate from game files: one game can have multiple files,
 /// versions, discs, or regions, and can exist before any file is imported.
-public struct Game: Identifiable, Codable, Hashable {
+public struct Game: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var title: String
     public var systemID: String
     public var artworkURL: URL?
+    /// Case art that ships with the game or is attached by the user.
+    public var caseArtworkURL: URL?
+    public var preferredEmulatorCoreID: String?
     public var summary: String?
     public var region: String?
     public var isFavorite: Bool
@@ -23,6 +26,8 @@ public struct Game: Identifiable, Codable, Hashable {
         title: String,
         systemID: String,
         artworkURL: URL? = nil,
+        caseArtworkURL: URL? = nil,
+        preferredEmulatorCoreID: String? = nil,
         summary: String? = nil,
         region: String? = nil,
         isFavorite: Bool = false,
@@ -36,6 +41,8 @@ public struct Game: Identifiable, Codable, Hashable {
         self.title = title
         self.systemID = systemID
         self.artworkURL = artworkURL
+        self.caseArtworkURL = caseArtworkURL
+        self.preferredEmulatorCoreID = preferredEmulatorCoreID
         self.summary = summary
         self.region = region
         self.isFavorite = isFavorite

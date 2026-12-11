@@ -111,11 +111,11 @@ JIT availability is constrained. iOS 26 + A15-and-newer may need JIT launch scri
 
 Sources are adapters, not URLs: JSON catalog, REST API, RSS/Atom, RomM (personal library), homebrew repo, custom plugin. An adapter must know the site's structure. `SourceCapabilities` records metadata access, artwork access, download capability, declared license, and verification/trust level. Metadata claims are unverified until checked; only owned/authorized content is supported (homebrew, public domain, freely licensed, otherwise authorized). No scraping piracy sites or redistributing unauthorized ROMs.
 
-Downloads are separate jobs with pause/resume where supported, progress, retry, checksum verification, duplicate detection, and storage management. Downloaded ≠ playable until extracted/validated; `DownloadStatus` includes queued/downloading/paused/verifying/extracting/completed/failed/cancelled.
+Downloads are separate jobs with progress, cancellation/retry, checksum verification, duplicate detection, and archive-failure messaging. Downloaded ≠ playable until extracted/validated; `DownloadStatus` includes queued/downloading/paused/verifying/extracting/completed/failed/cancelled.
 
 ## 6. Themes and layouts
 
-Theme config is declarative JSON, not hardcoded views. `Theme` is a manifest reference; the manifest carries colors, typography, icons, and assets. Layout presets control structure (`HomeLayout`: kind, grid, widget placements, icon placements); themes control appearance. They can be combined. Concrete presets/theme values are deferred until `skill.md` is provided; the scaffold defines the data shape only.
+Theme config is declarative JSON, not hardcoded views. `Theme` is a manifest reference; the manifest carries colors, typography, icons, and assets. Layout presets control structure (`HomeLayout`: kind, grid, widget placements, icon placements); themes control appearance. They can be combined. Two presets are implemented in 0.1 (3DS and Grid); more presets and user customization are later.
 
 Widget types (from the brief): Now Playing, Recently Played, Continue Playing, Achievements, Playtime, Game Spotlight, Downloads, Clock, Calendar, Image/GIF, Web (sandboxed WKWebView), Source Discovery, Library Stats. These are in-app widgets, not WidgetKit. Keep the widget engine and source engine independent: a Discover widget asks the source manager for data and contains no scraping/network implementation.
 
@@ -131,8 +131,8 @@ Widget types (from the brief): Now Playing, Recently Played, Continue Playing, A
 - `EmulatorCoreRuntime` is used instead of a protocol named `EmulatorCore` to avoid colliding with the `EmulatorCore` data model.
 - `GameSource` includes a `capabilities` requirement to realize the brief's source permission/capability model.
 - The app target/Xcode project is not committed; the source tree is the portable deliverable.
-- No UI, themes, layouts, or emulation runtime are implemented — only models, protocols, and documentation.
+- The 0.1 slice includes SwiftUI UI, JSON persistence, imports with managed copies/SHA-256, local music playback, the JSON catalog/download flow, a 13-kind widget framework with editor, manual metadata/collections editing, theme JSON, and layout presets; emulation runtime/cores and site-specific adapters/extraction remain.
 
 ## 9. Deferred work
 
-UI/screens/themes/layouts (pending `skill.md`), emulation runtime/cores, source adapters/download manager, music player, advanced widgets, packaging/project generation, GitHub remote/push, and all decisions listed in `docs/tasks.md`.
+UI/screens/themes/layouts: the 0.1 slice includes six tabs, Home, Library/Details, Settings, Music, Discover, theme JSON, a 13-kind widget framework with editor, manual metadata/collections editing, and 3DS/Grid presets; emulation runtime/cores, site-specific adapters/extraction, advanced widgets/layout customization beyond add/remove/reorder, packaging/project generation, GitHub remote/push, and all decisions listed in `docs/tasks.md` remain.

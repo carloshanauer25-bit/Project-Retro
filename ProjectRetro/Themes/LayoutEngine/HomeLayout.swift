@@ -42,7 +42,7 @@ public enum LayoutKind: String, Codable, CaseIterable, Sendable {
     case custom        // user-defined
 }
 
-public struct WidgetPlacement: Identifiable, Codable, Hashable {
+public struct WidgetPlacement: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var widgetType: String
     public var row: Int

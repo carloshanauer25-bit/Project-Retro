@@ -8,6 +8,9 @@ public struct SourceGame: Identifiable, Hashable, Sendable {
     public var artworkURL: URL?
     public var summary: String?
     public var sourceID: String
+    public var checksum: String?
+    public var license: String?
+    public var downloadURL: URL?
 
     public init(
         id: String,
@@ -15,7 +18,10 @@ public struct SourceGame: Identifiable, Hashable, Sendable {
         systemID: String? = nil,
         artworkURL: URL? = nil,
         summary: String? = nil,
-        sourceID: String
+        sourceID: String,
+        checksum: String? = nil,
+        license: String? = nil,
+        downloadURL: URL? = nil
     ) {
         self.id = id
         self.title = title
@@ -23,5 +29,8 @@ public struct SourceGame: Identifiable, Hashable, Sendable {
         self.artworkURL = artworkURL
         self.summary = summary
         self.sourceID = sourceID
+        self.checksum = checksum
+        self.license = license
+        self.downloadURL = downloadURL
     }
 }

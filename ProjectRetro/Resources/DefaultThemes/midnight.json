@@ -1,0 +1,16 @@
+{
+  "id": "midnight",
+  "name": "Midnight",
+  "version": "1.0",
+  "author": "Project Retro",
+  "isBuiltIn": true,
+  "cornerRadius": 18,
+  "backgroundColor": "#0B0D12",
+  "surfaceColor": "#151922",
+  "primaryTextColor": "#F2F5F7",
+  "secondaryTextColor": "#9AA4B2",
+  "accentColor": "#5AC8FA",
+  "successColor": "#3DDC97",
+  "warningColor": "#FFC24B",
+  "errorColor": "#FF6B6B"
+}

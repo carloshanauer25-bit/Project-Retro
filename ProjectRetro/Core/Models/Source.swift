@@ -1,7 +1,7 @@
 import Foundation
 
 /// A configured discovery source.
-public struct Source: Identifiable, Codable, Hashable {
+public struct Source: Identifiable, Codable, Hashable, Sendable {
     public let id: String
     public var name: String
     public var url: URL?

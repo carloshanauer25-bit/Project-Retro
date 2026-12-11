@@ -2,4 +2,4 @@
 
 Reserved for layout definitions for 3DS, Wii, PSP/XMB, Vita, Grid, and Custom.
 
-No layout is implemented. `HomeLayout` and `LayoutKind` define the data shape; actual presets (grid sizes, placements, per-layout spacing) and all visual design await the pending `skill.md`.
+Two presets are implemented: 3DS (4 columns × 5 rows, 16 pt spacing, three widget placements) and Grid (6 × 6, 8 pt). `HomeLayout`, `LayoutKind`, `WidgetPlacement`, and `IconPlacement` remain the data shape for more presets and user customization.

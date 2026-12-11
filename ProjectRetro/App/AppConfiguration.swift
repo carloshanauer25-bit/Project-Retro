@@ -1,10 +1,7 @@
 import Foundation
 
-/// App-level build/configuration placeholders.
-///
-/// There is intentionally no SwiftUI app entry point in this scaffold:
-/// the app target is created on macOS/Xcode, and UI design is governed by the
-/// pending `skill.md`.
+/// App-level build/configuration placeholders. Concrete values come from the
+/// app target or `project.yml`, so signing and scheme differences stay external.
 public enum AppConfigurationDefaults {
     public static let name = "Project Retro"
     public static let minimumiOSVersion = "26.0"

@@ -13,6 +13,7 @@ public struct Theme: Identifiable, Codable, Hashable {
     public var isBuiltIn: Bool
     public var manifestURL: URL
     public var assetFolder: String?
+    public var tokens: ThemeTokens?
 
     public init(
         id: String,
@@ -21,7 +22,8 @@ public struct Theme: Identifiable, Codable, Hashable {
         author: String,
         isBuiltIn: Bool = false,
         manifestURL: URL,
-        assetFolder: String? = nil
+        assetFolder: String? = nil,
+        tokens: ThemeTokens? = nil
     ) {
         self.id = id
         self.name = name
@@ -30,5 +32,6 @@ public struct Theme: Identifiable, Codable, Hashable {
         self.isBuiltIn = isBuiltIn
         self.manifestURL = manifestURL
         self.assetFolder = assetFolder
+        self.tokens = tokens
     }
 }

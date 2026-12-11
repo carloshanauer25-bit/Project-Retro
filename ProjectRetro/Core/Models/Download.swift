@@ -11,6 +11,10 @@ public struct Download: Identifiable, Codable, Hashable {
     public var status: DownloadStatus
     public var retryCount: Int
     public var expectedChecksum: String?
+    public var title: String?
+    public var systemID: String?
+    public var downloadURL: URL?
+    public var errorMessage: String?
 
     public init(
         id: UUID = UUID(),
@@ -21,7 +25,11 @@ public struct Download: Identifiable, Codable, Hashable {
         progress: Double = 0,
         status: DownloadStatus = .queued,
         retryCount: Int = 0,
-        expectedChecksum: String? = nil
+        expectedChecksum: String? = nil,
+        title: String? = nil,
+        systemID: String? = nil,
+        downloadURL: URL? = nil,
+        errorMessage: String? = nil
     ) {
         self.id = id
         self.sourceID = sourceID
@@ -32,6 +40,10 @@ public struct Download: Identifiable, Codable, Hashable {
         self.status = status
         self.retryCount = retryCount
         self.expectedChecksum = expectedChecksum
+        self.title = title
+        self.systemID = systemID
+        self.downloadURL = downloadURL
+        self.errorMessage = errorMessage
     }
 
     public var isTerminal: Bool {

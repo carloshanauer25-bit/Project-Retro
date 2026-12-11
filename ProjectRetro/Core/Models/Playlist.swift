@@ -1,7 +1,9 @@
 import Foundation
 
-/// An ordered playlist. The music player is not implemented yet.
-public struct Playlist: Identifiable, Codable, Hashable {
+/// An ordered playlist. `MusicPlayer` plays a track list, and the music
+/// store persists playlist membership; no external service integration is
+/// included in 0.1.
+public struct Playlist: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var name: String
     public var trackIDs: [UUID]

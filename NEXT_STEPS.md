@@ -1,61 +1,51 @@
 # Project Retro — Next steps
 
-**Where things stand:** UI-free scaffold in `/opt/data/workspace/Project-Retro` (branch `main`,
-no remote). 36 Swift files = 14 models + 7 protocols; verify script passes; no Xcode project,
-UI, binaries, cores, or ROMs. No Swift toolchain here, so validation is structural only.
-Full detail: `PROJECT_STATUS.md`.
+**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (branch `main`, no remote). 89 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and four unit-test suites. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
+
+The app has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. The next step is the Mac, then real-device acceptance testing.
 
 ## Do next, in this order
 
-1. **Get the missing inputs (blocking).** `skill.md` from the ChatGPT data-export zip; decisions
-   1–7 from `docs/tasks.md` (play behavior, ROM storage, emulator priorities, essential features,
-   JIT-dependent apps, visual style, ambition); approved/licensed core or emulator candidates;
-   GitHub remote (this environment has no `gh`/auth). Nothing UI-related can start without `skill.md`.
-2. **Build Prototype 0.1 vertical slice first — before any other feature.** Open app → 3DS-inspired
-   home → import a game file → artwork in library → details → switch home layout → force-quit and
-   relaunch with everything intact. It must work with no emulator running. Minimum scope: app shell
-   and navigation, dependency container, local persistence for models/settings/layout, document-picker
-   import with bookmarks/managed copy and SHA-256 duplicate detection, library list/details with
-   artwork, two layout presets with persisted selection, and a persistence test.
-3. **Then Phase 1 — foundation/app shell/navigation/database/models/settings.** Finish the container,
-   persistence/migrations, logging/error handling, settings storage. Completion test: close/reopen,
-   settings, collections, and library data intact.
-4. **Then Phase 2 — library/file manager.** Format detection, manual additions, collections, favorites,
-   sorting/filtering/search, managed storage, storage management.
-5. **Then Phase 3 — home/themes.** Layout engine, first 3DS layout, grid/folders/dock/pages, widgets,
-   declarative theme JSON, Wii and PSP/XMB presets, saved user layouts.
-6. **Phase 4 — discover/sources.** Real `GameSource`/`DownloadableGameSource` implementations, built-in
-   and custom JSON sources, validation, unified search, download manager with retry/checksum/extraction.
-7. **Phase 5 — emulation, one core only, last of the big risks.** Only after decisions 3/5 and license
-   review. Real-device test inside LiveContainer + SideStore on iPhone 15; non-JIT fallback; launch
-   orchestration (direct → document handoff → manual).
-8. **Phases 6–8** — additional systems/features, music/advanced widgets, polish and 1.0 release prep.
+1. **Mac: generate and build.** Install XcodeGen if needed (`brew install xcodegen`), run `xcodegen generate`, then build for iPhone 15 with Xcode 26 SDK. If XcodeGen is unavailable, create an Xcode project manually and add the `ProjectRetro` folders plus `project.yml` settings (iOS 26, app target, unit-test target, bundled theme JSON).
+2. **Fix compile errors.** Expect Mac-only fixes: SwiftUI availability, `ContentUnavailableView`, file-importer type choices, JSON resource bundling, and the app/test target linkage. The verifier checks structure, not Swift types.
+3. **Run the 0.1 acceptance test on device.** Open → 3DS home → import a legally owned game file → library/details with artwork/placeholder → add case art → switch 3DS/Grid → force-quit/relaunch → confirm library, settings, and layout persist. No emulator is required. Check empty state, duplicate import rejection, and reset.
+4. **Fix device-only issues.** File picker scopes, managed copies surviving relaunch, theme JSON bundle lookup, Dynamic Type, and LiveContainer/SideStore launch behavior.
+5. **Phase 1 — foundation/persistence polish.** Add an integration persistence test (terminate/relaunch), decide whether JSON is enough or SQLite/SwiftData is needed, add logging/error handling polish, and finish collections/favorites UI if in scope (manual metadata editing and collections UI already exist).
+6. **Phase 2 — library/file manager.** ZIP/folder imports, multi-disc grouping, external metadata matching, and storage management; manual metadata editing, collections, artwork/case-art, duplicate detection, and playtime already exist.
+7. **Phase 3 — home/themes.** User-defined layouts, folders/pages/dock, saved user layouts, theme assets, and advanced widget behavior; two presets, a 13-kind widget framework, and an add/remove/reorder editor already exist.
+8. **Phase 4 — discover/sources.** Site-specific adapters and parsers, extraction, and a full in-app store; the JSON catalog adapter, unified search, download manager with checksum verification/cancellation/retry, and add-source form already exist, while extraction remains.
+9. **Phase 5 — emulation, one core only.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore. Save-state storage/UI and core interfaces exist; runtime/cores do not.
+10. **Phases 6–8** — additional systems/features, advanced widgets and music polish, cleanup/release prep; local playback, playlists, and import are built.
 
-## Decisions needed from the user
+## Decisions still needed from the user
 
-- Play button: automatic with fallback / always ask / always preferred.
-- ROM storage: keep originals / centralized library / both.
-- Emulator priorities: Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other.
-- Essential features: per-game selection, auto-detection, playtime, RetroAchievements, save states,
-  controller profiles, cloud sync.
-- Which JIT-dependent apps the user runs (UTM, Dolphin, PlayStation/Nintendo emulators, other).
-- Visual style: Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental.
-- Ambition: useful / technically impressive / original / combination.
-- Whether to create/push the GitHub repo and who owns it.
+- Emulator priorities (3): Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, or other — and which one is approved/licensed first.
+- JIT-dependent apps the user runs (5): UTM, Dolphin, PlayStation/Nintendo emulators, other.
+- Core/emulator binaries and licenses (9): which cores to bundle; human approval/license review required.
+- GitHub repository (10): create/push `Project-Retro`, and who owns it. This environment has no `gh`/auth.
+
+Resolved: play behavior (automatic with fallback), ROM storage (both, centralized copy default), essential features (per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync), visual style (Loud; Midnight/Paper), ambition (combination, useful first), and the frontend design skill (Parts 0–5; Part 5 added). Manual system/metadata editing, collections, local music playback, and the JSON catalog/download flow are built in 0.1.
 
 ## Do not do yet
 
-- Do not design or implement UI/screens/layouts/themes/icons without `skill.md`.
 - Do not add emulator binaries, cores, ROMs, or copyrighted content.
-- Do not create an Xcode project, `.ipa`, signing assets, or push to GitHub.
-- Do not modify Swift code, models, protocols, or repo structure without asking.
+- Do not create an Xcode project, `.ipa`, signing assets, or push to GitHub without the human’s go-ahead.
+- Do not claim a build or device test passed; this environment cannot compile or run iOS.
 
 ## Useful commands
 
 ```bash
 cd /opt/data/workspace/Project-Retro
-python3 Scripts/verify_scaffold.py   # structural check; passes today
+python3 Scripts/verify_scaffold.py   # structural check; passes; does not compile iOS
 git status --short
 ```
 
-Note: the verifier does not check brace balance; it was verified separately.
+On the Mac:
+
+```bash
+brew install xcodegen
+xcodegen generate
+xcodebuild -project ProjectRetro.xcodeproj -scheme ProjectRetro -destination 'platform=iOS Simulator,name=iPhone 16' build
+```
+
+Simulator builds are useful for UI checks; final JIT/LiveContainer testing must be on the iPhone 15. The verifier checks required files, the design lock, SwiftUI entry points, theme JSON, brace/parenthesis balance, and the absence of build artifacts; it does not compile or run the app.

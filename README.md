@@ -4,23 +4,38 @@ A native iOS app that turns an iPhone into a dedicated gaming console / home-men
 
 Project Retro is one app, not a collection of emulator apps. Cores and emulator apps sit behind service interfaces so the library, home menu, and settings remain useful even when a core cannot run on a device.
 
-**Status: scaffold only.** No SwiftUI UI, themes, layouts, or visual design has been implemented. No emulation runtime or third-party core binaries are vendored. Frontend work is governed by a pending `skill.md` that has not been received yet; emulation work is gated on third-party licensing/toolchain and a Mac/Xcode build machine.
+**Status: Prototype 0.1 vertical slice implemented in SwiftUI.** The app shell, 3DS-style home, library, game details, import flow, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, layout switching, theme JSON, and four unit-test suites are in the repo. It has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. Build and testing happen on a Mac with Xcode and an iPhone 15 inside LiveContainer + SideStore.
+
+## What is in the 0.1 slice
+
+- App shell with Home, Library, Discover, Music, Emulator, and Settings tabs.
+- 3DS-style home: header/clock, category pills, featured game, game grid, and 13 widget kinds with an add/remove/reorder editor. A second dense Grid preset.
+- Library with search, favorites filter, cards, and game details with artwork, file list, case-art attachment, manual system/metadata editing, collections, manual playtime, and removal.
+- Document-picker import with security-scoped bookmarks, managed copy, SHA-256 duplicate detection, and format-to-system mapping.
+- JSON persistence for games, files, settings, selected layout, selected theme, music, playlists, save-state metadata, and sources; demo content is seeded once on first launch.
+- Declarative theme JSON (`midnight.json`, `paper.json`) and two layout presets (`nintendo3ds`, `grid`).
+- Local music playback with playlists, import, Now Playing info, and auto-next; JSON catalog search/download with checksum verification, cancellation, and retry.
+- Unit tests for duplicate imports, layout presets, settings JSON round-trips, and save states.
+
+Not implemented in 0.1: emulation cores/runtime, site-specific source adapters/extraction, save-state capture/execution, advanced widgets/layout customization beyond add/remove/reorder, ZIP/folder imports, multi-disc grouping, external metadata matching, iCloud/RetroAchievements sync, and the in-app store.
 
 ## Repository layout
 
 ```text
 Project-Retro/
+├── design.md                       locked visual direction (genre, tokens, two passes, states)
+├── project.yml                     XcodeGen spec for the iOS app + unit-test target
 ├── ProjectRetro/
-│   ├── App/              dependency container, app configuration (no UI entry point yet)
-│   ├── Core/             errors, logging, networking, file storage, database, models
-│   ├── Features/         Home, Library, Discover, Emulator, Music, Widgets, Settings (IDs only)
-│   ├── Emulation/        core model/runtime/adapter interfaces, core manager, save states, cores
-│   ├── Sources/          source API, capabilities, manager, built-in/custom/parser placeholders
-│   ├── Themes/           theme model, layout model, preset/defaults placeholders
-│   ├── Resources/        asset catalog placeholder, default sources/themes placeholders
-│   └── Tests/            unit and integration test placeholders
-├── docs/                 architecture, milestones, task list, licensing notes
-├── Scripts/              scaffold verification (no build)
+│   ├── App/                        app entry, dependency container, root tabs
+│   ├── Core/                       storage, checksum, logging, networking, models, stores, downloads
+│   ├── Features/                   Home, Library, Settings, Discover, Music, Widgets screens
+│   ├── Emulation/                  core/runtime/adapter interfaces, save-state store/UI
+│   ├── Sources/                    Source API interfaces, JSON catalog adapter
+│   ├── Themes/                     theme model/tokens/catalog, layout model/presets
+│   ├── Resources/                  asset catalog, default theme JSON, placeholder READMEs
+│   └── Tests/UnitTests/            Swift Testing tests
+├── docs/                           architecture, milestones, task list, licensing notes
+├── Scripts/                        structural verifier (no iOS build)
 └── README.md
 ```
 
@@ -33,6 +48,8 @@ On the build machine:
 - macOS with Xcode (iOS 26 SDK) and command-line tools.
 - An Apple ID / free account or paid developer account, depending on the signing workflow.
 - An iPhone 15 for real-device tests. Simulators do not exercise LiveContainer or JIT behavior.
+
+The repo includes `project.yml` for XcodeGen. Either install XcodeGen (`brew install xcodegen`) and run `xcodegen generate`, or create an Xcode project manually and add the `ProjectRetro` folders to an iOS 26 app target with the unit-test target. The spec includes the app target, the unit-test target, and the bundled default theme JSON.
 
 Sideloading workflow (no paid Apple Developer account):
 
@@ -49,34 +66,35 @@ Known constraints:
 - The app cannot replace the Home Screen or install other apps. Emulation must be bundled/integrated.
 - Background execution is limited. Persist sessions and downloads safely.
 
-This repository does not commit an Xcode project, `.ipa`, certificates, or provisioning profiles. An Xcode project and app target must be created on the Mac (or generated by a project generator), with the folders above added to it. A `Package.swift` is intentionally not committed: this is an app target, not a library package, and no valid Xcode project can be produced from Linux here.
+This repository does not commit an Xcode project, `.ipa`, certificates, or provisioning profiles. `project.yml` is the project generator spec; an actual `.xcodeproj` must be generated on the Mac.
 
-## Verify the scaffold (Linux)
+## Verify the prototype (Linux)
 
 ```bash
 python3 Scripts/verify_scaffold.py
 ```
 
-Checks that required files exist and are non-empty, that the core models and service protocols are declared, and that no SwiftUI/UI code or emulator/build binaries have been added.
+Checks required files, the design lock, SwiftUI entry points, theme JSON, brace balance, models/protocols, and the absence of build/emulator binaries. It does **not** compile or run the app.
 
 ## Documentation
 
+- [design.md](design.md) — genre Loud, color/type/spacing/motion rules, Empty/Error/Win states, Pass 1 wireframes, Pass 2 critique.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modules, data models, service boundaries, emulation/source design, iOS constraints.
-- [docs/MILESTONES.md](docs/MILESTONES.md) — eight-phase plan, prototype 0.1, 1.0 definition of done, risks.
-- [docs/tasks.md](docs/tasks.md) — task list, blocked work, and open decisions needing user input.
+- [docs/MILESTONES.md](docs/MILESTONES.md) — phases, 1.0 checklist, risks.
+- [docs/tasks.md](docs/tasks.md) — task statuses, decisions, blocked work.
 - [docs/CORES.md](docs/CORES.md) — candidate core/emulator registry (documentation only, no binaries).
 - [docs/LICENSING.md](docs/LICENSING.md) — third-party/core licensing and game-content rules.
 
 ## Deliberately not implemented
 
-- UI screens, home layouts, themes, icons, or visual design (pending `skill.md`).
-- Emulation runtime, cores, save-state execution, input/audio/video rendering (interfaces only).
-- Source adapters, download manager, metadata matching, music player (protocols only).
+- Emulation runtime, cores, save-state execution, input/audio/video rendering (interfaces and save-state storage/UI exist).
+- Site-specific source adapters, extraction, metadata matching, and the in-app store (JSON catalog/download flow exists).
 - Emulator/core binaries, ROMs, or copyrighted content.
+- Advanced widget customization, user-defined layouts, ZIP/folder imports, multi-disc grouping, and store features.
 
 ## Open decisions
 
-See [docs/tasks.md](docs/tasks.md) for the decisions that need user input: play behavior, ROM storage, emulator priorities, essential features, JIT-dependent apps, visual direction, and ambition.
+See [docs/tasks.md](docs/tasks.md). Remaining: emulator priorities (3), JIT-dependent apps the user runs (5), core/emulator binaries and licenses (9), and GitHub repo creation/push (10). Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
 
 ## License
 

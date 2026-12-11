@@ -1,7 +1,8 @@
 import Foundation
 
-/// A local music track reference. Music playback is not implemented yet.
-public struct Track: Identifiable, Codable, Hashable {
+/// A local music track reference. Playback is handled by `MusicPlayer`
+/// with AVFoundation; the music store keeps the managed file path.
+public struct Track: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var fileURL: URL
     public var title: String

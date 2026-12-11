@@ -1,0 +1,16 @@
+{
+  "id": "paper",
+  "name": "Paper",
+  "version": "1.0",
+  "author": "Project Retro",
+  "isBuiltIn": true,
+  "cornerRadius": 18,
+  "backgroundColor": "#F4F1EA",
+  "surfaceColor": "#FFFFFF",
+  "primaryTextColor": "#16181D",
+  "secondaryTextColor": "#5B6270",
+  "accentColor": "#B8462C",
+  "successColor": "#276B4E",
+  "warningColor": "#85540C",
+  "errorColor": "#A93232"
+}

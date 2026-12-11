@@ -2,4 +2,4 @@
 
 Reserved for bundled declarative theme manifests.
 
-No theme values are included. Add themes only after the design skill is available and the theme JSON schema is finalized.
+Built-in declarative theme manifests exist: `midnight.json` (dark) and `paper.json` (light). Themes are JSON configuration (colors, typography, icons, assets), separate from layout structure. `ThemeCatalog` decodes them into `ThemeTokens`; do not add hardcoded visual values to views.

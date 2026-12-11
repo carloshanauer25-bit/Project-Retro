@@ -14,35 +14,37 @@ Goal from the brief: open app → 3DS-inspired home → import a game file → s
 
 This slice proves the foundation, file system, database, and customization engine before the riskiest subsystem (emulation). It must remain useful with no emulator running.
 
-### Foundation and persistence (not UI-dependent)
+Status: **implemented in SwiftUI** — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery and download flow, widget editor, JSON persistence, theme JSON, layout switching, demo data, and four unit-test suites. Mac/Xcode build, signing, device install, and the full acceptance test remain. See `PROJECT_STATUS.md` and `NEXT_STEPS.md`.
 
-- [ ] Create the Xcode app target on macOS/iOS 26, add the `ProjectRetro` folders, and configure a iPhone 15 device scheme. `[~]` needs Mac + Xcode
-- [ ] Define the composition root / dependency container and wire `Database`, `FileStorage`, `NetworkClient`, and `RetroLogger` implementations. `[~]` needs the app target
-- [ ] Implement local persistence (SwiftData or SQLite) for `Game`, `GameFile`, `ConsoleSystem`, `PlaySession`, `SaveState`, `GameCollection`, `Source`, `Download`, `Theme`, `HomeLayout`, `Playlist`, and `Track`.
-- [ ] Implement file import through the document picker: security-scoped bookmarks, copy into app-managed storage, preserve original files unless explicitly managed.
-- [ ] Implement file hashing (SHA-256) and duplicate detection across imports.
-- [ ] Implement folder and ZIP imports where extraction is supported; group multi-disc files into one `Game` entry.
-- [ ] Implement format detection from extension/metadata and map to a `ConsoleSystem`; allow manual system override.
-- [ ] Implement local artwork import and manual metadata editing (title, system, region, summary). External metadata matching waits for the source engine.
-- [ ] Implement play-session/playtime tracking, including a manual "mark as played" path that works without an emulator.
-- [ ] Implement `SaveState` persistence behind the `SaveStateStore` interface (no runtime yet).
-- [ ] Add persistence tests: import → terminate app → relaunch → game, file, artwork, layout, and settings still present.
-- [ ] Add error/empty states and a recovery path for unreadable bookmarks or failed copies.
+### Foundation and persistence
 
-### UI and customization (blocked: pending `skill.md` governs all frontend/design work)
+- [~] Create the Xcode app target on macOS/iOS 26, add the `ProjectRetro` folders, and configure an iPhone 15 device scheme. `project.yml` added; generation/build needs Mac + Xcode.
+- [x] Composition root / dependency container: `AppContainer` wires database, file storage, network client, logger, library store, and settings store.
+- [x] Local JSON persistence for games, files, collections, settings, selected layout, and selected theme. SwiftData/SQLite migrations are a later decision.
+- [x] File import through the document picker: security-scoped bookmarks, copy into app-managed storage, originals untouched.
+- [x] File hashing (SHA-256) and duplicate detection across imports (streaming hash).
+- [ ] Folder and ZIP imports where extraction is supported; group multi-disc files into one `Game` entry. Not in 0.1.
+- [x] Format detection from extension/metadata and mapping to a `ConsoleSystem`. Manual system override and metadata editing exist; external metadata matching waits for the source engine.
+- [x] Local artwork/case-art attachment and metadata display (title/system/region/summary from the imported file, manual edits, artwork picker).
+- [x] Playtime tracking, including a manual "mark as played" path that works without an emulator.
+- [~] `SaveState` persistence exists behind the `SaveStateStore` interface (metadata and blobs), but capture/execution needs a runtime.
+- [x] Unit tests for duplicate import, layout presets, settings JSON, and save states. An on-device terminate/relaunch persistence test remains for the acceptance run.
+- [x] Error/empty states and basic recovery for unreadable bookmarks/failed copies. Full error-handling polish remains.
 
-- [ ] Build the app shell and tab/modal navigation. `[~]` skill.md
-- [ ] Build the library list and game details screen with artwork. `[~]` skill.md
-- [ ] Build the first 3DS-inspired home layout with icons/folders and a dock. `[~]` skill.md
-- [ ] Implement layout switching (at least a second layout preset) and persist the selected layout. `[~]` skill.md
-- [ ] Add widget slots/framework hooks (now playing, recently played, continue playing, etc. as data/placement first). `[~]` skill.md
-- [ ] Add theme selection with declarative JSON manifests; no hardcoded visual values in views. `[~]` skill.md
-- [ ] Add accessibility labels, Dynamic Type/reduction support, and focus order once screens exist. `[~]` skill.md
-- [ ] Add a first-run/empty state that explains importing a legally owned game. `[~]` skill.md
+### UI and customization
+
+- [x] App shell and tab/modal navigation (Home, Library, Discover, Music, Emulator, Settings).
+- [x] Library list and game details with artwork/placeholder, file list, actions, and empty/error states.
+- [x] First 3DS-inspired home: header/clock, category pills, featured game, grid, and 13 widget cards with a persisted add/remove/reorder editor.
+- [x] Layout switching (3DS and Grid presets) with persisted selection.
+- [~] Widget framework: 13 kinds, layout defaults, and editor exist; drag-and-drop and arbitrary layout/custom pages are later.
+- [x] Theme selection with declarative JSON manifests; no hardcoded visual values in views.
+- [~] Accessibility labels, Dynamic Type/reduction support, and focus order: some support in the views; a full audit is later.
+- [x] First-run/empty state that explains importing a legally owned game.
 
 ### Prototype acceptance test
 
-- [ ] Import a legally obtained game file, see it in the library with artwork, open details, switch home layout, force-quit, relaunch, and confirm everything is intact.
+- [~] Import a legally obtained game file, see it in the library with artwork, open details, switch home layout, force-quit, relaunch, and confirm everything is intact. Needs Mac/Xcode build, signing, and the iPhone 15/LiveContainer run.
 
 ## Phase 1 — Foundation, app shell, navigation, database, models, settings
 
@@ -81,7 +83,7 @@ All UI work in this phase is blocked until `skill.md` is provided.
 - [ ] Implement `GameSource`, `DownloadableGameSource`, capabilities/permission model (metadata, artwork, download, license, trust level), and `SourceManager`.
 - [ ] Built-in catalog format, custom JSON sources, source validation, and source discovery.
 - [ ] Unified search across enabled sources, game detail pages, authorized downloads.
-- [ ] Download manager: jobs, pause/resume where supported, progress, retry, checksum verification, duplicate detection, storage management, extraction/validation.
+- [x] Download manager: jobs, progress, cancellation/retry, checksum verification, duplicate detection, and archive-failure messaging; extraction/validation is not implemented.
 - [ ] Investigate RomM integration (personal library) and RSS/Atom/homebrew repo adapters.
 - [ ] Deliverable: functional discovery with built-in and user-configured sources.
 - [ ] Completion test: search multiple catalogs, open a result, and import an authorized download into the library.
@@ -139,27 +141,27 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 
 | # | Decision | Options | Recommendation | Status |
 |---|---|---|---|---|
-| 1 | Play button behavior | Automatic with fallback / always ask / always preferred emulator | Automatic with fallback | `[?]` needs input |
-| 2 | ROM storage | Keep original locations / centralized Project Retro library / both | Both, with centralized copy as default and originals preserved | `[?]` needs input |
+| 1 | Play button behavior | Automatic with fallback / always ask / always preferred emulator | Automatic with fallback | `[x]` resolved |
+| 2 | ROM storage | Keep original locations / centralized Project Retro library / both | Both, with centralized copy as default and originals preserved | `[x]` resolved |
 | 3 | Emulator priorities | Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Confirm before integrating any core | `[?]` needs input |
-| 4 | Essential features | Per-game emulator selection, automatic detection, playtime, RetroAchievements, save states, controller profiles, cloud sync | Keep per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync | `[?]` needs input |
+| 4 | Essential features | Per-game emulator selection, automatic detection, playtime, RetroAchievements, save states, controller profiles, cloud sync | Keep per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync | `[x]` resolved |
 | 5 | JIT-dependent apps the user runs | UTM, Dolphin, PlayStation/Nintendo emulators, other | Needed for iOS 26/JIT compatibility checks | `[?]` needs input |
-| 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Not decided; `skill.md` governs implementation | `[?]` needs input |
-| 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[?]` needs input |
-| 8 | Frontend design skill | Pending `skill.md` | Must be provided before any UI work | `[?]` blocked |
-| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Human must provide/approve; no copyrighted content | `[?]` blocked |
-| 10 | GitHub repository | Create/push `Project-Retro` | Human has permission; environment has no `gh`/auth | `[?]` needs human action |
+| 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Loud; Midnight default, Paper alternate | `[x]` resolved in design.md |
+| 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[x]` resolved |
+| 8 | Frontend design skill | Pending `skill.md` | Provided/absorbed: Parts 0–4 + Part 5 (Swift Testing/XCUITest) added | `[x]` resolved |
+| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Human must provide/approve; no copyrighted content | `[~]` blocked |
+| 10 | GitHub repository | Create/push `Project-Retro` | Human has permission; environment has no `gh`/auth | `[?]` human action |
 
 ## Blocked / waiting on
 
-- `skill.md` — required before any UI, screens, themes, layouts, or visual design.
-- Mac + Xcode — required to compile, sign, and run on iPhone 15.
+- Mac + Xcode — required to generate/build/sign the app and run it on the iPhone 15 inside LiveContainer + SideStore.
 - Core/emulator binaries and license review — required before any real emulation.
-- GitHub credentials/repo creation — `gh` is not installed and there is no GitHub authentication in this environment; the scaffold is local-only.
+- GitHub credentials/repo creation — `gh` is not installed and there is no GitHub authentication in this environment; the repo is local-only.
+- Emulator priorities (3) and JIT-dependent apps (5) still need user input before Phase 5.
 
 ## Notes
 
-- No UI, theme, layout, or visual design has been implemented in this scaffold.
+- Prototype 0.1 UI, persistence, import, themes, layouts, and unit tests are implemented in Swift/SwiftUI; the app has not been compiled or run on iOS.
 - No emulation runtime is implemented; only interfaces/protocols exist.
 - No emulator binaries, cores, ROMs, or copyrighted content are included.
 - Keep the repository Linux-friendly for editing and automated checks; treat macOS/Xcode as the build machine.

@@ -3,9 +3,9 @@ import Foundation
 /// One imported or original game file (a disc, revision, or extracted member).
 ///
 /// The repository/service owns the relationship between a `Game` and its
-/// `GameFile` entries. Original files are left untouched unless the user
-/// explicitly chooses to manage them.
-public struct GameFile: Identifiable, Codable, Hashable {
+/// `GameFile` entries. Imports are copied into app-managed storage; original
+/// files are left untouched.
+public struct GameFile: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var gameID: UUID
     public var displayName: String

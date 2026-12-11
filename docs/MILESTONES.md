@@ -8,7 +8,9 @@ Phase plan derived from the project brief. Each phase has a deliverable and a co
 
 **Purpose:** prove the application foundation, file system, database, and customization engine before tackling emulation. It must work with no emulator running.
 
-**Blocked on:** `skill.md` for all UI/layout/theme design; Mac/Xcode to build and run.
+**Blocked on:** Mac/Xcode to generate, build, sign, and run the app on the iPhone 15 inside LiveContainer + SideStore; this container has no Swift/Xcode toolchain. `design.md` is locked for UI/layout/theme design.
+
+**Status:** implemented in SwiftUI — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, theme JSON, layout switching, demo data, and four unit-test suites. Build, signing, device install, and the acceptance test remain.
 
 **Exit criteria:** a built, installed app where a legally imported game survives a full app termination and the selected home layout persists.
 
@@ -24,26 +26,27 @@ Phase plan derived from the project brief. Each phase has a deliverable and a co
 
 ## Phase 2 — Library and file manager
 
-- Import games through the document picker; detect supported formats; add games manually.
-- Display cover artwork and metadata; create collections and favorites.
-- Add sorting, filtering, and search; implement managed storage and duplicate detection.
+- Import games through the document picker; detect supported formats; add games manually. Built: managed copies, SHA-256 duplicates, manual metadata/system editing, collections, artwork/case art.
+- Display cover artwork and metadata; create collections and favorites. Built: artwork placeholders, favorites filter, collections.
+- Add sorting, filtering, and search; implement managed storage and duplicate detection. Built: search/favorites/collections filtering and duplicate detection.
+- Remaining: ZIP/folder imports, multi-disc grouping, external metadata matching, and storage-management UI.
 - **Deliverable:** a usable game library, even without an emulator.
 - **Completion test:** import a legally obtained game file, identify it, organize it, close the app, and find it again.
 
 ## Phase 3 — Home menu and themes
 
-- Build the layout engine; implement the first 3DS-inspired layout.
-- Add grid, folders, dock, and multiple pages; add widgets and customization.
-- Implement declarative theme configuration; add Wii and PSP/XMB-inspired layouts.
-- Save user-defined layouts.
+- Build the layout engine; implement the first 3DS-inspired layout. Built: 3DS and Grid presets, category pills, featured game, widget strip, persisted layout.
+- Add grid, folders, dock, and multiple pages; add widgets and customization. Built: 13 widget kinds and an add/remove/reorder editor; folders/dock/pages/saved layouts remain.
+- Implement declarative theme configuration; add Wii and PSP/XMB-inspired layouts. Built: Midnight/Paper JSON themes with token fallback; additional layouts remain.
+- Save user-defined layouts. Built: layout selection persists; saved custom layouts remain.
 - **Deliverable:** the first version that actually feels like Project Retro.
 - **Completion test:** switch between layouts without losing game organization or widget configuration.
 
 ## Phase 4 — Discover and source engine
 
-- Implement the source interface, built-in catalog format, custom JSON sources, and source validation.
-- Add global search, game detail pages, authorized download support, and the download manager.
-- Investigate RomM integration.
+- Implement the source interface, built-in catalog format, custom JSON sources, and source validation. Built: `SourceAPI` interfaces, `JSONCatalogSource`, `JSONSourceManager`, and an add-source form.
+- Add global search, game detail pages, authorized download support, and the download manager. Built: search/filter, checksum-verified downloads with cancellation/retry; extraction and the in-app store remain.
+- Investigate RomM integration. Not started.
 - **Deliverable:** a functional discovery store with built-in and user-configured sources.
 - **Completion test:** search multiple enabled catalogs, open a result, and import an authorized download into the library.
 
@@ -65,9 +68,9 @@ Phase plan derived from the project brief. Each phase has a deliverable and a co
 
 ## Phase 7 — Music and advanced widgets
 
-- Implement the local music player, playlists, artwork, and background audio.
-- Build the mini-player; add supported external music integrations.
-- Add playtime/achievement widgets; coordinate music with emulation.
+- Implement the local music player, playlists, artwork, and background audio. Built: local AVFoundation playback, playlists, import, Now Playing info, auto-next, and 13 widget kinds; background audio/artwork/external integrations remain.
+- Build the mini-player; add supported external music integrations. Remaining.
+- Add playtime/achievement widgets; coordinate music with emulation. Built: playtime and now-playing widgets; achievements remain.
 - **Deliverable:** a complete gaming dashboard with music.
 
 ## Phase 8 — Polish and release preparation
@@ -91,6 +94,8 @@ Phase plan derived from the project brief. Each phase has a deliverable and a co
 - [ ] 0/12 Local music player with playlists
 - [ ] 0/12 Background audio where supported
 - [ ] 0/12 Reliable behavior in the intended sideloading environment
+
+Counts reflect device verification, not code presence: several 0.1 items are implemented statically but cannot be verified without a Mac and device.
 
 ## Risks and constraints
 

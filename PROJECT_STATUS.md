@@ -1,132 +1,95 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-10. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, no remote,
-baseline `5c08f07` + the doc-only fixes described below). Copies of this file and
-`NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, no remote). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
-Project Retro is a **documentation-and-interface scaffold**, not a running app. The repo
-contains 36 Swift files: 14 model declarations and 7 service protocols, plus README
-placeholders and five docs. There is no SwiftUI/UI code, no Xcode project, no binaries,
-no cores/emulator apps, no ROMs, and no persistence implementation. `Scripts/verify_scaffold.py`
-passes; validation is structural only because there is no Swift toolchain here.
+Project Retro now has a **Prototype 0.1 SwiftUI vertical slice**, not just a scaffold. The repo contains 89 Swift files: the original 14 models and 7 service protocols, plus app entry, dependency container, root navigation, Home/Library/Settings/Discover/Music views, theme tokens/catalog/JSON, layout presets, JSON persistence, file import with SHA-256, sample data, and unit tests.
 
-The scaffold was built deliberately UI-free because a `skill.md` that governs app building
-and frontend design has not arrived yet (it is expected in the user's ChatGPT data-export
-zip). Every UI-sensitive item is therefore deferred, not unfinished by accident.
+The app has not been compiled, signed, or run on iOS. This container has no Swift/Xcode toolchain. Validation is structural plus documentation; the Mac/Xcode build and iPhone 15/LiveContainer test are still required.
+
+`design.md` is locked for 0.1: genre Loud, Midnight/Paper tokens, one 18pt radius, SF Pro/SF Symbols, spring motion, and defined Empty/Error/Win states. `project.yml` generates the iOS app and unit-test targets via XcodeGen.
 
 ## What exists
 
 | Area | Contents | State |
 |---|---|---|
-| `ProjectRetro/App/` | `AppConfiguration` defaults (name, iOS 26, iPhone 15), `DependencyContainer` protocol (Database, FileStorage, NetworkClient, RetroLogger) | Interfaces only; concrete container needs the Xcode app target |
-| `ProjectRetro/Core/Models/` | `Game`, `GameFile`, `ConsoleSystem`, `PlaySession`, `SaveState`, `GameCollection`, `Source`, `Download` (+ `DownloadStatus`), `Playlist`, `Track` | Pure Codable/Hashable models; no persistence |
-| `ProjectRetro/Core/` | `AppError`, `RetroLogger`, `NetworkClient`, `FileStorage`, `Database` protocols | Boundaries only; no implementations |
-| `ProjectRetro/Emulation/` | `EmulatorCore` registry model + `EmulatorCapabilities`, `EmulatorCoreRuntime` protocol (renamed from the brief's conceptual `EmulatorCore` to avoid the name collision), `EmulatorAdapter` + `LaunchMethod`/`EmulationTarget`/`LaunchResult`, `CoreManager`, `SaveStateStore`, READMEs | Interfaces and documentation only; no runtime, renderer, input/audio bridge, or core |
-| `ProjectRetro/Sources/` | `SourceGame`, `SourceCapabilities` + `SourceTrustLevel`, `GameSource`, `DownloadableGameSource`, `SourceManager`, READMEs | Contracts only; no adapters, parsers, or download manager |
-| `ProjectRetro/Themes/` | `Theme`, `HomeLayout` + `LayoutKind` (3DS, Wii, PSP/XMB, Vita, Grid, Custom) + `WidgetPlacement`/`IconPlacement` | Data shape only; no presets, themes, or layout engine |
-| `ProjectRetro/Features/` | Seven identifier-only enums: Home, Library, Discover, Emulator, Music, Widgets, Settings | IDs only; no view models or UI |
-| `ProjectRetro/Resources/` | `Assets.xcassets/Contents.json`, READMEs for default sources/themes | Placeholder catalog; no assets, themes, or source data |
-| `ProjectRetro/Tests/` | Unit/integration README placeholders | No test target |
-| `docs/` | `ARCHITECTURE.md`, `MILESTONES.md`, `tasks.md`, `CORES.md`, `LICENSING.md` | Accurate to the code (see fixes below) |
-| `Scripts/verify_scaffold.py` | Required-file, declaration, forbidden-marker, and artifact checks | Passing (39 required files, 36 Swift, 14 models, 7 protocols) |
+| `ProjectRetro/App/` | `ProjectRetroApp` (`@main`), `AppContainer`, `RootView` with six tabs | Implemented; needs Xcode target/build |
+| `ProjectRetro/Core/Models/` | Models plus `AppSettings`, `LibraryData`, `SystemCatalog`, `Game.caseArtworkURL`/`preferredEmulatorCoreID`, edit metadata | Codable/Hashable; `Game` extended for case art and manual metadata |
+| `ProjectRetro/Core/Storage/` | `JSONFileStore`, `ManagedFileStorage`, `JSONFileDatabase`, `Checksum` (streaming SHA-256), `JSONSaveStateStore` | Implemented; save-state metadata lives in `SaveStates/` |
+| `ProjectRetro/Core/Stores/` | `LibraryStore` protocol + `JSONLibraryStore` (imports, duplicates, managed copies, artwork, playtime, remove, artwork cleanup), `SettingsStore` protocol + `JSONSettingsStore` (ObservableObject), `JSONMusicStore` | Implemented; persistence integration on device still needs a test |
+| `ProjectRetro/Core/Downloads/` | `DownloadManager` with progress, cancellation, retry, checksum verification | Implemented |
+| `ProjectRetro/Core/Support/` | `SampleLibrary` (five clearly labelled demo games, no ROM files) | Implemented; seeded once |
+| `ProjectRetro/Themes/` | `Theme` now carries inline `ThemeTokens?`; `ThemeColor`, `ThemeTokens`, `ThemeManifest`, `ThemeCatalog`, `Theme+SwiftUI`, `LayoutCatalog` | Implemented; themes load from bundled JSON with fallback |
+| `ProjectRetro/Features/Home/` | `HomeView`, `GameTileView`, `GameArtworkView`, `WidgetCard`, `WidgetKind`, `WidgetView` | Implemented: 3DS and Grid presets, category pills, featured card, widget strip |
+| `ProjectRetro/Features/Widgets/` | `WidgetEditorView` | Implemented: add/move/remove widget placements, persisted in settings |
+| `ProjectRetro/Features/Library/` | `LibraryView`, `GameCardView`, `GameDetailView`, `GameEditView`, `NewGameView`, `CollectionsView` | Implemented: search/favorites, cards, details, artwork/case-art picker, manual system/metadata edit, collections, playtime, remove, duplicate import |
+| `ProjectRetro/Features/Settings/` | `SettingsView` | Implemented: layout/theme pickers, version/credits note, library reset that restores the five sample entries |
+| `ProjectRetro/Features/Discover/` | `DiscoverView`, `AddSourceView`, `JSONCatalogSource`, `JSONSourceManager` | Implemented: search/filter, JSON catalog fetch, checksum-verified download, add-source form |
+| `ProjectRetro/Features/Music/` | `MusicView`, `MusicPlayer`, `MusicStore`, `NewPlaylistView` | Implemented: local AVFoundation playback, playlists, import, track/playlist management |
+| `ProjectRetro/Emulation/` | Core interfaces, candidate registry, save-state store/UI | Interfaces and save-state plumbing implemented; no runtime/cores, so play is not possible |
+| `ProjectRetro/Sources/` | `SourceAPI` interfaces, `JSONCatalogSource`, `JSONSourceManager` | JSON catalog/search flow implemented; site-specific adapters later |
+| `ProjectRetro/Resources/DefaultThemes/` | `midnight.json`, `paper.json` | Implemented and bundled via `project.yml` |
+| `ProjectRetro/Tests/UnitTests/` | Duplicate import, layout presets, settings JSON round-trip, save states | Swift Testing tests; need a Mac test run |
+| `design.md` | Locked design with Pass 1/Pass 2 and state designs | Complete for 0.1 |
+| `project.yml` | XcodeGen app + unit-test spec, iOS 26, iPhone 15 family | Added; generated on Mac |
+| `Scripts/verify_scaffold.py` | Updated verifier: design lock, UI entry points, theme JSON, brace balance, artifacts | Passing |
 
-`README.md` and `.gitignore` match the tree. `.gitignore` covers Xcode/build outputs,
-signing assets, and common ROM/save/state patterns. There is no `Package.swift` (intentionally
-an app target, not a library package) and no Xcode project.
+`README.md` and `.gitignore` match the tree. There is no `Package.swift` (app target, not a library) and no committed `.xcodeproj`/`.ipa`/certs.
 
 ## What is intentionally deferred
 
-- **All UI/frontend work**: screens, layouts, themes, icons, visual design. Blocked on the
-  pending `skill.md`; the brief forbids designing the frontend without it.
-- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges,
-  save-state execution, launch adapters, JIT/non-JIT behaviour, performance measurement.
-  No core binaries are vendored, and none may be added without license/redistribution review.
-- **Sources/downloads**: adapters, parsers, unified search, download manager, extraction,
-  checksum verification, duplicate detection. Only protocols exist.
-- **Music**: playback, playlists UI, background audio. `Playlist`/`Track` models only.
-- **Persistence/app plumbing**: SwiftData/SQLite implementation, concrete services, app target,
-  migrations, crash-safe writes. Models exist; `Database` only exposes `isAvailable`/`flush`/`reset`.
-- **Packaging/release**: Xcode project, IPA, signing assets, LICENSE file, GitHub remote/push.
-- **Visual assets**: no placeholder images, themes, or source data are committed.
-
-## Consistency issues found and fixed
-
-Only documentation was changed. No Swift code, model, protocol, or repo structure was modified.
-
-1. **README documentation index omitted `docs/LICENSING.md`** even though the repository-layout
-   line listed licensing notes. Added the missing bullet.
-2. **`docs/ARCHITECTURE.md` contradicted itself on launcher vs. integration.** It said the app
-   "is not a launcher for separately installed emulator apps", while the same document and
-   `docs/CORES.md` support `EmulatorAdapter` launch paths (URL scheme, document handoff, share
-   extension, manual launch) for full emulator apps such as Delta/PPSSPP/RetroArch/DolfiniOS/
-   Provenance. Reworded to: one app, not a *collection* of emulator apps; embedded cores preferred,
-   companion emulator apps launched through an adapter when used.
-3. **`docs/ARCHITECTURE.md` described `Features/` as "intentionally empty of UI"**, but the folder
-   contains identifier-only `Feature.swift` enums. Clarified to "IDs only; no view models or UI".
-4. **Handoff note inaccuracy (not a repo file):** it claimed `verify_scaffold.py` checks brace
-   balance. The script checks required files, declarations, forbidden Swift markers, and forbidden
-   artifacts; it does not count braces. Brace balance was checked separately (all 36 files balanced).
-   Recorded so the next session does not assume the script covers it.
-
-Checked and found accurate: file count (36 Swift), model count (14) and names, protocol count (7),
-`Tests/` location (`ProjectRetro/Tests/`, not repo root), `Themes/` subfolders, `EmulatorCore`
-model vs. `EmulatorCoreRuntime` protocol distinction, `DownloadStatus` cases, `LayoutKind` cases,
-the brief's `EmulatorCore`/`GameSource` conceptual snippets versus their renamed/extended
-implementations, and the 12-item 1.0 definition of done.
+- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. No core binaries are vendored, and none may be added without license/redistribution review.
+- **Sources/downloads**: site-specific adapters and parsers, extraction, and a full in-app store. The JSON catalog adapter, unified search, download manager with checksum verification, and cancellation/retry exist; remote fetch/failure paths are not exhaustively tested.
+- **Music**: background audio, gapless/seek edge cases, and external service integrations. Local playback, playlists, import, Now Playing Info, and auto-next exist.
+- **Advanced home customization**: user-defined layouts, folders, drag-and-drop, icon packs, multiple pages, and per-layout grid sizes. The add/remove/reorder widget editor and two presets exist.
+- **Library extras**: ZIP/folder imports, multi-disc grouping, external metadata matching, and storage-management UI. Manual system/metadata editing, collections, artwork/case-art, duplicate detection, and playtime are built.
+- **Packaging/release**: generated `.xcodeproj`, IPA, signing assets, LICENSE file, GitHub remote/push.
 
 ## Verification performed
 
-- `python3 Scripts/verify_scaffold.py` → exits 0: "OK: scaffold verified; no UI, binaries, or
-  Xcode projects present." (39 required files, 36 Swift, 14 models, 7 protocols)
-- Brace balance: all 36 Swift files balanced (checked with a scratch script; not part of the
-  committed verifier).
-- `git status` clean before these doc edits; no binaries, frameworks, `.ipa`, `.xcodeproj`,
-  ROMs, or cores added.
-- No Swift compiler/toolchain exists here, so nothing was compiled or run on iOS. All validation
-  is structural and documentation-based.
+- `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 89 Swift files, 14 models, 7 protocols.)
+- Brace/parenthesis balance checked across all Swift files by the verifier.
+- `git status` clean before this implementation; changes are uncommitted.
+- No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
-## Open decisions needing the user
+## Consistency fixes
 
-| # | Decision | Options | Recommendation | Why it matters |
-|---|---|---|---|---|
-| 1 | Play button | Automatic with fallback / always ask / always preferred emulator | Automatic with fallback | Determines launch UX and how much fallback logic is built |
-| 2 | ROM storage | Keep originals / centralized Project Retro library / both | Both, centralized copy default, originals preserved | Affects `FileStorage`, bookmarks, duplicates, storage UI |
-| 3 | Emulator priorities | Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Confirm before integrating any core | Decides adapter vs. embedded core work and licenses |
-| 4 | Essential features | Per-game selection, auto-detection, playtime, RetroAchievements, save states, controller profiles, cloud sync | Keep per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync | Scopes Phase 5/6 and the 1.0 checklist |
-| 5 | JIT-dependent apps the user runs | UTM, Dolphin, PlayStation/Nintendo emulators, other | Needed for iOS 26/JIT compatibility checks | Determines whether JIT launch scripts/StikDebug are required |
-| 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Not decided; `skill.md` governs implementation | Blocks all UI work |
-| 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | Shapes scope and how much engineering risk to take |
+1. `README.md` no longer claims “scaffold only / no UI”; it describes the 0.1 slice and the Mac-only build gap.
+2. `PROJECT_STATUS.md` counts and states are updated from 36 Swift/14 models/7 protocols to 89 Swift files and the new files.
+3. `NEXT_STEPS.md` now starts with the Mac build/run and fix-compile loop instead of “nothing UI-related can start.”
+4. `docs/tasks.md` Prototype 0.1 items are marked complete where the code exists; device/acceptance and remaining library/extraction work stay open.
+5. Decision 6 (visual style) is resolved by `design.md` (Loud, Midnight/Paper); decision 8 (frontend design skill) is resolved by adding Part 5 to `SKILL.md` and absorbing Parts 0–5 for frontend work.
+6. The old verifier’s “no SwiftUI” rule was replaced with UI-entry-point, design-lock, and theme checks; the old forbidden `@main`/`import SwiftUI` markers were removed.
+7. Session cleanup fixes: `GameDetailView` no longer shadows the attach-file importer or has an orphaned handler; `LibraryView` falls back to all games when a collection disappears; `WidgetView` uses the newest game for “Recently played”; `MusicView` refreshes after import/playlist changes and plays playlist tracks in order; `DownloadManager` cancels/retries safely and cleans temporary downloads; `JSONSaveStateStore` writes metadata beside blobs; `LibraryStore` removes managed artwork on delete/reset; `SettingsView` reset re-seeds demo data.
+8. `PROJECT_STATUS.md`, `NEXT_STEPS.md`, `docs/tasks.md`, `design.md`, and `README.md` were reconciled with the implemented slice: six tabs, local music player, JSON Discover/download flow, 13 widget kinds with editor, manual metadata editing, and save-state plumbing. The remaining gaps are runtime/cores, site-specific adapters, ZIP/folder imports, external metadata matching, and Mac verification.
 
-Blocked on external inputs: `skill.md` (frontend/design), core/emulator binaries and license
-review, a Mac/Xcode build machine, and GitHub credentials/repo creation (this environment has
-no `gh`/auth).
+## Open decisions
+
+| # | Decision | Status |
+|---|---|---|
+| 1 | Play button behavior | Resolved: automatic with fallback (design/plan; runtime later) |
+| 2 | ROM storage | Resolved: both, centralized copy default, originals preserved |
+| 3 | Emulator priorities | **Open** — Delta/PPSSPP/RetroArch/DolfiniOS/Provenance/other; no core work until approved |
+| 4 | Essential features | Resolved: per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync |
+| 5 | JIT-dependent apps the user runs | **Open** — needed for iOS 26/JIT compatibility checks |
+| 6 | Visual style | Resolved: Loud; Midnight default, Paper alternate |
+| 7 | Ambition | Resolved: combination, useful first |
+| 8 | Frontend design skill | Resolved: Parts 0–4 plus newly added Part 5 (Swift Testing/XCUITest); frontend only |
+| 9 | Core/emulator binaries and licenses | **Blocked** — human approval/license review required |
+| 10 | GitHub repository | **Human action** — environment has no `gh`/auth |
+
+Blocked on external inputs: Mac/Xcode build machine, core/emulator binaries and license review, GitHub credentials/repo creation.
 
 ## Recommended order of work
 
-1. **Close blockers first.** Obtain `skill.md`, resolve decisions 1–7 (at minimum 1, 2, 3, 6, 7),
-   and confirm which cores/emulators are approved and licensed. Decide the GitHub remote owner.
-2. **Prototype 0.1 vertical slice — do this first, before any other feature.** Open app →
-   3DS-inspired home → import a game file → show artwork in library → open details → switch home
-   layout → force-quit/relaunch with data intact. It must work with no emulator running.
-   Concrete slice: app shell/navigation + dependency container + local persistence (models,
-   settings, selected layout) → document-picker import with security-scoped bookmarks/managed copy
-   and SHA-256 duplicate check → library list/details with artwork → two layout presets and
-   persisted selection → persistence test. No UI beyond what `skill.md` permits.
-3. **Phase 1 — foundation/app shell/navigation/database/models/settings.** Finish the container,
-   persistence and migrations; logging/error handling; settings storage.
-4. **Phase 2 — library and file manager.** Format detection, manual additions, collections,
-   favorites, sorting/filtering/search, managed storage, storage management, duplicate handling.
-5. **Phase 3 — home menu/themes.** Layout engine, first 3DS layout, grid/folders/dock/multiple
-   pages, widgets, declarative theme JSON, Wii and PSP/XMB presets, saved user layouts.
-6. **Phase 4 — discover/source engine.** `GameSource`/`DownloadableGameSource` implementations,
-   built-in and custom JSON sources, source validation, unified search, download manager with
-   retry/checksum/extraction, RomM investigation.
-7. **Phase 5 — emulation runtime (highest risk).** One core only, inside the real LiveContainer +
-   SideStore environment on iPhone 15; video/audio/input, save states, playtime, non-JIT fallback,
-   launch orchestration. Do not start this before decisions 3 and 5 and license review.
-8. **Phases 6–8** — additional systems/features, music/advanced widgets, polish/release.
+1. **Mac build/run first.** Generate the Xcode project with XcodeGen (or create it manually), build for iPhone 15, fix compile errors, install via LiveContainer/SideStore, and run the 0.1 acceptance test: import a legally owned file → library/details → switch layout → force-quit/relaunch → data intact. No emulator is required for this.
+2. **Fix compile/runtime issues.** The verifier cannot catch Swift type errors or SwiftUI API mismatches; expect a Mac-only fix pass.
+3. **Phase 1 — foundation/settings/persistence.** Add integration persistence test (terminate/relaunch), migrations if the JSON store outgrows its scope, logging/error handling polish, collections/favorites UI if desired.
+4. **Phase 2 — library/file manager.** ZIP/folder imports, multi-disc grouping, manual metadata, collections, sorting/filtering, storage management.
+5. **Phase 3 — home/themes.** Layout engine/presets, folders/pages/dock, widget framework/editing, theme JSON assets, saved user layouts.
+6. **Phase 4 — discover/sources.** Real adapters, validation, unified search, and download manager with checksum verification/cancellation/retry; extraction and storage management remain.
+7. **Phase 5 — emulation, one core only.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore.
+8. **Phases 6–8** — additional systems/features, music/advanced widgets, polish/1.0 release prep.
 
-Definition of done for 1.0 remains the 12-item checklist in `docs/MILESTONES.md` (currently 0/12;
-the scaffold satisfies none of the functional items).
+Definition of done for 1.0 remains the 12-item checklist in `docs/MILESTONES.md`; it is still 0/12 verified on device because none of the functional items has been built/run end-to-end. Prototype 0.1 items exist in code but are not Mac-verified.

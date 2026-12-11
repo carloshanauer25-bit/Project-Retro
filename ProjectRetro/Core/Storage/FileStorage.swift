@@ -17,4 +17,7 @@ public protocol FileStorage {
 
     /// Removes a managed file. Does not touch original sources unless managed.
     func removeManagedFile(at url: URL) throws
+
+    /// True when the URL is inside the app-managed root.
+    func isManaged(_ url: URL) -> Bool
 }
