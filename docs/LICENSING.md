@@ -9,6 +9,20 @@ Project Retro is intended to be open source from the first release. The specific
 - Keep a `THIRD_PARTY_NOTICES`/credits file once dependencies and cores are chosen.
 - This repository contains no core binaries, emulator apps, frameworks, or ROMs.
 
+## Candidate emulator licenses (for the About page and planning)
+
+These are published licenses recorded from each project. They are attribution/planning data, not legal clearance.
+
+| Candidate | Published license | Notes |
+|---|---|---|
+| Delta | AGPL-3.0 | Full emulator app with its own cores and dependencies. Delta's original-code permission and Apple App Store conditions must be honored. Cores/dependencies have separate licenses. |
+| PPSSPP | GPL-2.0-or-later | Full emulator app. PSP may not require JIT for full speed on modern iPhones; verify. |
+| RetroArch | GPL-3.0 frontend; cores vary | Frontend is GPL-3.0; the libretro API is MIT. Individual cores vary, including some non-commercial or restricted cores. Do not assume every core is redistributable. |
+| DolfiniOS | GPL-2.0-or-later / GPLv3-compatible aggregate | Full emulator app based on Dolphin. This corrects the earlier "DolfiNOS / Dreamcast" entry; it is for GameCube/Wii. |
+| Provenance | BSD-3-Clause app; bundled cores vary | Full-app frontend that bundles 60+ cores under GPL, LGPL, MIT/BSD, and other licenses. Check each core's own terms. |
+
+Before bundling or launching a full emulator app, confirm: (1) the exact version and license, (2) whether redistribution and app-store distribution are allowed, (3) whether the app or any core requires a license fee or written permission, and (4) which attribution/notice must ship with the app.
+
 ## Game content
 
 - Only import games the user owns or has the legal right to use.

@@ -1,6 +1,6 @@
 # Project Retro — Next steps
 
-**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (branch `main`, commit `150e793`, pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`). 89 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and four unit-test suites. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
+**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (commit `150e793` plus the emulator/license update, pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`). 91 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and five unit-test suites. The About page lists five emulator candidates with their published licenses. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
 
 The app has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. The next step is the Mac, then real-device acceptance testing.
 
@@ -19,9 +19,9 @@ The app has **not** been compiled, signed, or run on iOS: this container has no 
 
 ## Decisions still needed from the user
 
-- Emulator priorities (3): Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, or other — and which one is approved/licensed first.
+- Emulator priorities (3): Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, or other — licenses are recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; integration still needs approval.
 - JIT-dependent apps the user runs (5): UTM, Dolphin, PlayStation/Nintendo emulators, other.
-- Core/emulator binaries and licenses (9): which cores to bundle; human approval/license review required.
+- Core/emulator binaries and licenses (9): candidate licenses are listed; which cores to bundle; human approval/license review required.
 - GitHub repository (10): done — pushed commit `150e793` to public `carloshanauer25-bit/Project-Retro` on `origin/main`. `gh` 2.107 is logged in as `carloshanauer25-bit`.
 
 Resolved: play behavior (automatic with fallback), ROM storage (both, centralized copy default), essential features (per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync), visual style (Loud; Midnight/Paper), ambition (combination, useful first), and the frontend design skill (Parts 0–5; Part 5 added). Manual system/metadata editing, collections, local music playback, and the JSON catalog/download flow are built in 0.1.

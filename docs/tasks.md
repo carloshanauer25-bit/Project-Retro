@@ -14,7 +14,7 @@ Goal from the brief: open app → 3DS-inspired home → import a game file → s
 
 This slice proves the foundation, file system, database, and customization engine before the riskiest subsystem (emulation). It must remain useful with no emulator running.
 
-Status: **implemented in SwiftUI** — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery and download flow, widget editor, JSON persistence, theme JSON, layout switching, demo data, and four unit-test suites. Mac/Xcode build, signing, device install, and the full acceptance test remain. See `PROJECT_STATUS.md` and `NEXT_STEPS.md`.
+Status: **implemented in SwiftUI** — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery and download flow, widget editor, JSON persistence, theme JSON, layout switching, demo data, and five unit-test suites. Mac/Xcode build, signing, device install, and the full acceptance test remain. See `PROJECT_STATUS.md` and `NEXT_STEPS.md`.
 
 ### Foundation and persistence
 
@@ -92,6 +92,7 @@ Source adapters must implement the site's actual structure; a bare URL is not a 
 
 ## Phase 5 — Emulation runtime (most difficult)
 
+- [x] Record the candidate emulator list, published licenses, and integration mode on About and in `docs/CORES.md`; no binaries or integration yet.
 - [ ] Establish the core runtime/adapter interfaces and core registry.
 - [ ] Integrate one core; build video rendering, audio output, input mapping.
 - [ ] Implement pause/resume/reset/stop, save files, and save states.
@@ -149,13 +150,13 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 | 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Loud; Midnight default, Paper alternate | `[x]` resolved in design.md |
 | 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[x]` resolved |
 | 8 | Frontend design skill | Pending `skill.md` | Provided/absorbed: Parts 0–4 + Part 5 (Swift Testing/XCUITest) added | `[x]` resolved |
-| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Human must provide/approve; no copyrighted content | `[~]` blocked |
+| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Candidate licenses recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; no binaries and no integration yet. Human must approve/license review. | `[~]` blocked |
 | 10 | GitHub repository | Create/push `Project-Retro` | Pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`) | `[x]` done |
 
 ## Blocked / waiting on
 
 - Mac + Xcode — required to generate/build/sign the app and run it on the iPhone 15 inside LiveContainer + SideStore.
-- Core/emulator binaries and license review — required before any real emulation.
+- Core/emulator binaries and license review — candidate licenses are recorded, but no binaries/integration; required before real emulation.
 - GitHub — done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`; `gh` 2.107 is logged in as `carloshanauer25-bit`.
 - Emulator priorities (3) and JIT-dependent apps (5) still need user input before Phase 5.
 

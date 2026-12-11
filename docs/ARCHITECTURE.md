@@ -131,7 +131,7 @@ Widget types (from the brief): Now Playing, Recently Played, Continue Playing, A
 - `EmulatorCoreRuntime` is used instead of a protocol named `EmulatorCore` to avoid colliding with the `EmulatorCore` data model.
 - `GameSource` includes a `capabilities` requirement to realize the brief's source permission/capability model.
 - The app target/Xcode project is not committed; the source tree is the portable deliverable.
-- The 0.1 slice includes SwiftUI UI, JSON persistence, imports with managed copies/SHA-256, local music playback, the JSON catalog/download flow, a 13-kind widget framework with editor, manual metadata/collections editing, theme JSON, and layout presets; emulation runtime/cores and site-specific adapters/extraction remain.
+- The 0.1 slice includes SwiftUI UI, JSON persistence, imports with managed copies/SHA-256, local music playback, the JSON catalog/download flow, a 13-kind widget framework with editor, manual metadata/collections editing, theme JSON, layout presets, and a candidate emulator registry with published licenses; emulation runtime/cores and site-specific adapters/extraction remain.
 
 ## 9. Deferred work
 

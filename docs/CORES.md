@@ -2,15 +2,17 @@
 
 Documentation only. No core binaries, emulator apps, frameworks, or ROMs are vendored or downloaded.
 
-The brief and chat name these candidates: **Delta, PPSSPP, RetroArch, DolfiniOS, Provenance** (plus "other"). Exact system support, license, redistribution rights, and iOS 26/JIT behavior must be verified per candidate before integration.
+The brief and chat name these candidates: **Delta, PPSSPP, RetroArch, DolfiniOS, Provenance** (plus "other"). The published license is recorded below for attribution; exact system support, redistribution rights, and iOS 26/JIT behavior still need verification before integration. The earlier "DolfiNOS / Dreamcast" entry was wrong: the iOS GameCube/Wii project is DolphiniOS.
 
-| Candidate | Likely role | Integration status | Notes / blockers |
-|---|---|---|---|
-| Delta | Mobile emulator for handheld/retro systems | Not added | Full-emulator app integration (adapter/launch), not necessarily a raw core. License/redistribution and JIT path must be checked. |
-| PPSSPP | PSP emulator | Not added | Full-emulator app; transcript notes PSP may not require JIT for full speed on modern iPhones — verify. |
-| RetroArch | Multi-system frontend with libretro cores | Not added | Frontend vs. individual libretro cores are separate decisions; each core has its own license/build. |
-| DolfiniOS | Dreamcast emulator | Not added | Full-emulator app; verify iOS 26 compatibility, JIT, and redistribution. |
-| Provenance | Multi-system emulator | Not added | Full-emulator app; verify system support, license, and integration mode. |
+| Candidate | Published license | Likely role | Integration status | Notes / blockers |
+|---|---|---|---|---|
+| Delta | AGPL-3.0 | Mobile emulator for handheld/retro systems | Not added | Full-emulator app integration (adapter/launch), not necessarily a raw core. Original-code permission and App Store conditions must be honored; cores/dependencies retain their own licenses. |
+| PPSSPP | GPL-2.0-or-later | PSP emulator | Not added | Full-emulator app; PSP may not require JIT for full speed on modern iPhones — verify. |
+| RetroArch | GPL-3.0 frontend; cores vary | Multi-system frontend with libretro cores | Not added | Frontend and individual cores are separate decisions; each core has its own license/build. Some cores are non-commercial or restricted; do not assume all are usable. |
+| DolfiniOS | GPL-2.0-or-later / GPLv3-compatible aggregate | GameCube/Wii emulator | Not added | Full-emulator app based on Dolphin. Corrects the old Dreamcast note. Verify iOS 26 compatibility, JIT, and redistribution. |
+| Provenance | BSD-3-Clause app; bundled cores vary | Multi-system emulator | Not added | Full-emulator app; bundles 60+ cores under GPL/LGPL/MIT/BSD/etc. Check each core's own terms. |
+
+Licenses are recorded from each project's published license terms. They are not legal clearance and do not grant a redistribution right.
 
 ## Architecture distinction
 

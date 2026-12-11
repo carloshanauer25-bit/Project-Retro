@@ -29,7 +29,8 @@ struct SettingsView: View {
 
                 Section("About") {
                     LabeledContent("Version", value: "0.1.0")
-                    Text("Emulator cores: none bundled yet. When cores are added, their licenses and credits will be listed here.")
+                    Text("No emulator binaries, cores, or ROMs are bundled. The emulator candidates and their published licenses are listed below for attribution and integration planning.")
+                    EmulatorLicenseSection()
                 }
 
                 Section {

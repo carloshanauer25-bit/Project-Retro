@@ -40,50 +40,50 @@ public enum CoreCatalog {
             name: "Delta",
             kind: "Multi-system emulator",
             supportedSystems: ["gb", "gbc", "gba", "nds", "snes", "nes"],
-            license: "License review required",
+            license: "AGPL-3.0",
             requiresJIT: true,
             isBundled: false,
-            notes: "A broad candidate for handheld and retro 2D libraries."
+            notes: "Full-emulator app with its own cores and dependencies; original-code permission and App Store conditions must be honored. A candidate for handheld and retro 2D libraries."
         ),
         CandidateCore(
             id: "ppsspp",
             name: "PPSSPP",
             kind: "PlayStation Portable",
             supportedSystems: ["psp"],
-            license: "License review required",
+            license: "GPL-2.0-or-later",
             requiresJIT: true,
             isBundled: false,
-            notes: "A candidate for PSP titles; performance and licensing must be checked."
+            notes: "Full-emulator app. PSP may not require JIT for full speed on modern iPhones; verify before relying on it."
         ),
         CandidateCore(
             id: "retroarch",
             name: "RetroArch",
             kind: "Core aggregator",
             supportedSystems: ["gb", "gbc", "gba", "nds", "snes", "nes", "ps1", "ps2", "psp"],
-            license: "License review required",
+            license: "GPL-3.0 frontend; cores vary",
             requiresJIT: true,
             isBundled: false,
-            notes: "Aggregator entry; individual cores still need separate licensing and packaging."
+            notes: "Frontend plus individual libretro cores; each core has its own license, build, and redistribution terms. Some cores are non-commercial or restricted; do not assume all are usable."
         ),
         CandidateCore(
             id: "dolfinos",
-            name: "DolfiNOS",
-            kind: "Nintendo DS",
-            supportedSystems: ["nds"],
-            license: "License review required",
+            name: "DolphiniOS",
+            kind: "GameCube / Wii",
+            supportedSystems: ["gc", "wii"],
+            license: "GPL-2.0-or-later / GPLv3-compatible aggregate",
             requiresJIT: true,
             isBundled: false,
-            notes: "A DS-focused candidate for the handheld catalog."
+            notes: "Full-emulator app based on Dolphin. The earlier candidate list said DolfiNOS and Dreamcast; the iOS project is DolphiniOS for GameCube/Wii. Verify iOS 26, JIT, and redistribution terms."
         ),
         CandidateCore(
             id: "provenance",
             name: "Provenance",
             kind: "Full emulator suite",
             supportedSystems: ["gb", "gbc", "gba", "nds", "snes", "nes", "ps1"],
-            license: "License review required",
+            license: "BSD-3-Clause app; bundled cores vary",
             requiresJIT: true,
             isBundled: false,
-            notes: "An app-level candidate that would be launched through an adapter, not embedded here."
+            notes: "Full-app frontend that would be launched through an adapter, not embedded here. It bundles many cores under GPL, LGPL, MIT/BSD, and other licenses; check each core's own terms."
         )
     ]
 
