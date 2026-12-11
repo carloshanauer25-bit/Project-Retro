@@ -50,7 +50,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 - `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 89 Swift files, 14 models, 7 protocols.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
-- `git status` clean before this implementation; changes are uncommitted.
+- `git status` clean; latest prototype slice is committed as `c0a1226` ("Implement Project Retro prototype 0.1 slice"). GitHub push is pending authentication.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
 ## Consistency fixes
@@ -77,7 +77,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 | 7 | Ambition | Resolved: combination, useful first |
 | 8 | Frontend design skill | Resolved: Parts 0–4 plus newly added Part 5 (Swift Testing/XCUITest); frontend only |
 | 9 | Core/emulator binaries and licenses | **Blocked** — human approval/license review required |
-| 10 | GitHub repository | **Human action** — environment has no `gh`/auth |
+| 10 | GitHub repository | **Pending** — `gh` 2.107 installed; login/auth and repo creation not done. Default target: private `Project-Retro`. |
 
 Blocked on external inputs: Mac/Xcode build machine, core/emulator binaries and license review, GitHub credentials/repo creation.
 

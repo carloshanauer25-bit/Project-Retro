@@ -1,6 +1,6 @@
 # Project Retro — Next steps
 
-**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (branch `main`, no remote). 89 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and four unit-test suites. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
+**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (branch `main`, commit `c0a1226`, no remote). 89 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and four unit-test suites. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
 
 The app has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. The next step is the Mac, then real-device acceptance testing.
 
@@ -22,7 +22,7 @@ The app has **not** been compiled, signed, or run on iOS: this container has no 
 - Emulator priorities (3): Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, or other — and which one is approved/licensed first.
 - JIT-dependent apps the user runs (5): UTM, Dolphin, PlayStation/Nintendo emulators, other.
 - Core/emulator binaries and licenses (9): which cores to bundle; human approval/license review required.
-- GitHub repository (10): create/push `Project-Retro`, and who owns it. This environment has no `gh`/auth.
+- GitHub repository (10): create/push `Project-Retro` (private by default), and who owns it. `gh` 2.107 is installed; login/auth and repo creation are not done.
 
 Resolved: play behavior (automatic with fallback), ROM storage (both, centralized copy default), essential features (per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync), visual style (Loud; Midnight/Paper), ambition (combination, useful first), and the frontend design skill (Parts 0–5; Part 5 added). Manual system/metadata editing, collections, local music playback, and the JSON catalog/download flow are built in 0.1.
 
