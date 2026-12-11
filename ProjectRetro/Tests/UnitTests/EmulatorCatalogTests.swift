@@ -19,4 +19,16 @@ struct EmulatorCatalogTests {
         let systems = CoreCatalog.candidate(for: "dolfinos")?.supportedSystems ?? []
         #expect(systems == ["gc", "wii"])
     }
+
+    @Test("Manic Emu is recorded as the broad-coverage candidate")
+    func manicEmuCoverage() {
+        let candidate = CoreCatalog.candidate(for: "manicemu")
+        #expect(candidate != nil)
+        #expect(candidate?.license.contains("AGPL-3.0") == true)
+        #expect(candidate?.isBundled == false)
+        let systems = Set(candidate?.supportedSystems ?? [])
+        #expect(systems.contains("arcade"))
+        #expect(systems.contains("msdos"))
+        #expect(!systems.contains("switch"))
+    }
 }

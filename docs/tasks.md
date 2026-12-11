@@ -144,7 +144,7 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 |---|---|---|---|---|
 | 1 | Play button behavior | Automatic with fallback / always ask / always preferred emulator | Automatic with fallback | `[x]` resolved |
 | 2 | ROM storage | Keep original locations / centralized Project Retro library / both | Both, with centralized copy as default and originals preserved | `[x]` resolved |
-| 3 | Emulator priorities | Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Confirm before integrating any core | `[?]` needs input |
+| 3 | Emulator priorities | Delta, Manic Emu, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Delta first for integration; Manic Emu is the broader all-in-one candidate with arcade/MS-DOS coverage and should be evaluated after Delta. | `[x]` resolved for the next step |
 | 4 | Essential features | Per-game emulator selection, automatic detection, playtime, RetroAchievements, save states, controller profiles, cloud sync | Keep per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync | `[x]` resolved |
 | 5 | JIT-dependent apps the user runs | UTM, Dolphin, PlayStation/Nintendo emulators, other | Needed for iOS 26/JIT compatibility checks | `[?]` needs input |
 | 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Loud; Midnight default, Paper alternate | `[x]` resolved in design.md |
@@ -156,9 +156,9 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 ## Blocked / waiting on
 
 - Mac + Xcode — required to generate/build/sign the app and run it on the iPhone 15 inside LiveContainer + SideStore.
-- Core/emulator binaries and license review — candidate licenses and a 19-system coverage matrix are recorded, but no binaries/integration; required before real emulation.
+- Core/emulator binaries and license review — candidate licenses (including Manic Emu), a 19-system coverage matrix, and per-system play-requirements are recorded, but no binaries/integration; required before real emulation.
 - GitHub — done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`; `gh` 2.107 is logged in as `carloshanauer25-bit`.
-- Emulator priorities (3) and JIT-dependent apps (5) still need user input before Phase 5.
+- Emulator priorities (3) are resolved for the next step: Delta first, Manic Emu to evaluate after Delta. JIT-dependent apps (5) still need user input before Phase 5.
 
 ## Notes
 

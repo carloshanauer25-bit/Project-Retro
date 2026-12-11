@@ -46,6 +46,16 @@ public enum CoreCatalog {
             notes: "Full-emulator app with its own cores and dependencies; original-code permission and App Store conditions must be honored. A candidate for handheld and retro 2D libraries."
         ),
         CandidateCore(
+            id: "manicemu",
+            name: "Manic Emu",
+            kind: "All-in-one emulator frontend",
+            supportedSystems: ["nes", "snes", "gb", "gbc", "gba", "nds", "n64", "gc", "wii", "3ds", "ps1", "ps2", "psp", "mastersystem", "gamegear", "genesis", "sega-cd", "saturn", "dreamcast", "arcade", "msdos"],
+            license: "AGPL-3.0; bundled cores/dependencies vary",
+            requiresJIT: true,
+            isBundled: false,
+            notes: "Open-source all-in-one iOS frontend with cores and dedicated emulators. It does not include ROMs/ISOs/BIOS. Broader coverage than Delta, including arcade and MS-DOS, but not Switch in the current supported list; some platforms rely on external emulators. Verify build/toolchain, redistribution, and third-party terms."
+        ),
+        CandidateCore(
             id: "ppsspp",
             name: "PPSSPP",
             kind: "PlayStation Portable",

@@ -68,6 +68,24 @@ private enum EmulatorSystemName {
             return "Wii"
         case "n64":
             return "N64"
+        case "3ds":
+            return "3DS"
+        case "mastersystem":
+            return "Master System"
+        case "gamegear":
+            return "Game Gear"
+        case "genesis":
+            return "Genesis / Mega Drive"
+        case "sega-cd":
+            return "Sega CD"
+        case "saturn":
+            return "Saturn"
+        case "dreamcast":
+            return "Dreamcast"
+        case "arcade":
+            return "Arcade"
+        case "msdos":
+            return "MS-DOS / PC"
         default:
             return id.uppercased()
         }
