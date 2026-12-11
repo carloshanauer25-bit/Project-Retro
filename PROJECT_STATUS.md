@@ -1,6 +1,6 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `3447532`; emulator/license commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `d266dcd`; emulator/license commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
@@ -39,7 +39,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 ## What is intentionally deferred
 
-- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses, a 19-system coverage matrix, and per-system play-requirements checklists are recorded on About and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; no core binaries are vendored, and none may be added without license/redistribution review.
+- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses (including Manic Emu), a 19-system coverage matrix, and per-system play-requirements checklists are recorded on About and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; no core binaries are vendored, and none may be added without license/redistribution review.
 - **Sources/downloads**: site-specific adapters and parsers, extraction, and a full in-app store. The JSON catalog adapter, unified search, download manager with checksum verification, and cancellation/retry exist; remote fetch/failure paths are not exhaustively tested.
 - **Music**: background audio, gapless/seek edge cases, and external service integrations. Local playback, playlists, import, Now Playing Info, and auto-next exist.
 - **Advanced home customization**: user-defined layouts, folders, drag-and-drop, icon packs, multiple pages, and per-layout grid sizes. The add/remove/reorder widget editor and two presets exist.
