@@ -14,7 +14,7 @@ The app has **not** been compiled, signed, or run on iOS: this container has no 
 6. **Phase 2 — library/file manager.** ZIP/folder imports, multi-disc grouping, external metadata matching, and storage management; manual metadata editing, collections, artwork/case-art, duplicate detection, and playtime already exist.
 7. **Phase 3 — home/themes.** User-defined layouts, folders/pages/dock, saved user layouts, theme assets, and advanced widget behavior; two presets, a 13-kind widget framework, and an add/remove/reorder editor already exist.
 8. **Phase 4 — discover/sources.** Site-specific adapters and parsers, extraction, and a full in-app store; the JSON catalog adapter, unified search, download manager with checksum verification/cancellation/retry, and add-source form already exist, while extraction remains.
-9. **Phase 5 — emulation, Manic Emu first.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore. The companion handoff adapter can hand a user file to installed Manic Emu for import/launch; it is not an embedded runtime. Start with one representative Manic-supported system and a legally owned file.
+9. **Phase 5 — emulation, Manic embedded first.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore. The embedded Manic target needs source/framework export and AGPL/combined-work review; a companion handoff adapter is not embedding. Start with one representative Manic-supported system and a legally owned file.
 10. **Phases 6–8** — additional systems/features, advanced widgets and music polish, cleanup/release prep; local playback, playlists, and import are built.
 
 ## Decisions still needed from the user

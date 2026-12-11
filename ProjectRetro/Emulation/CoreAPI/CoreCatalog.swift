@@ -53,7 +53,7 @@ public enum CoreCatalog {
             license: "AGPL-3.0; bundled cores/dependencies vary",
             requiresJIT: true,
             isBundled: false,
-            notes: "Open-source all-in-one iOS frontend with cores and dedicated emulators. It does not include ROMs/ISOs/BIOS. Broader coverage than Delta, including arcade and MS-DOS, but not Switch in the current supported list; some platforms rely on external emulators. Verify build/toolchain, redistribution, and third-party terms."
+            notes: "Open-source all-in-one iOS frontend with cores and dedicated emulators. It does not include ROMs/ISOs/BIOS. Broader coverage than Delta, including arcade and MS-DOS, but not Switch in the current supported list; some platforms rely on external emulators. This is the embedded Manic target, not a separate-app handoff: a fork/merge or link-framework build is required, and no binary/core is vendored. Verify build/toolchain, AGPL/redistribution, file UTI, and third-party terms; see docs/EMBEDDED_MANIC.md."
         ),
         CandidateCore(
             id: "melonx",

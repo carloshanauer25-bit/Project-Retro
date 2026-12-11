@@ -94,6 +94,7 @@ Source adapters must implement the site's actual structure; a bare URL is not a 
 
 - [x] Record the candidate emulator list, published licenses, integration mode, a 19-system coverage matrix, and per-system play-requirements on About and in `docs/CORES.md` / `docs/PLAY_REQUIREMENTS.md`; no binaries or embedded runtime yet.
 - [x] Add a companion handoff adapter for installed Manic Emu (and a MeloNX adapter stub), plus About/docs notes. This hands a user file to the app; it is not an embedded emulator.
+- [ ] Embed Manic Emu: obtain source/framework export, resolve AGPL/combined-work and redistribution gates, add a runtime adapter, and register it in CoreManager.
 - [ ] Integrate one core; build video rendering, audio output, input mapping.
 - [ ] Implement pause/resume/reset/stop, save files, and save states.
 - [ ] Measure performance/memory; test JIT requirements in the real sideloaded environment; provide a non-JIT fallback.
@@ -144,7 +145,7 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 |---|---|---|---|---|
 | 1 | Play button behavior | Automatic with fallback / always ask / always preferred emulator | Automatic with fallback | `[x]` resolved |
 | 2 | ROM storage | Keep original locations / centralized Project Retro library / both | Both, with centralized copy as default and originals preserved | `[x]` resolved |
-| 3 | Emulator priorities | Manic Emu, MeloNX, Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Manic Emu first for integration; MeloNX is the named Switch candidate after that. Delta remains the smaller fallback/vertical slice. | `[x]` resolved for the next step |
+| 3 | Emulator priorities | Manic Emu, MeloNX, Delta, PPSSPP, RetroArch, DolfiniOS, Provenance, other | Manic Emu first for embedded integration; MeloNX is the named Switch candidate after that. Delta remains the smaller fallback/vertical slice. | `[x]` resolved for the next step |
 | 4 | Essential features | Per-game emulator selection, automatic detection, playtime, RetroAchievements, save states, controller profiles, cloud sync | Keep per-game selection, auto-detection, playtime, save states; defer RetroAchievements/cloud sync | `[x]` resolved |
 | 5 | JIT-dependent apps the user runs | UTM, Dolphin, PlayStation/Nintendo emulators, other | Needed for iOS 26/JIT compatibility checks | `[?]` needs input |
 | 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Loud; Midnight default, Paper alternate | `[x]` resolved in design.md |
@@ -156,9 +157,9 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 ## Blocked / waiting on
 
 - Mac + Xcode — required to generate/build/sign the app and run it on the iPhone 15 inside LiveContainer + SideStore.
-- Core/emulator binaries and license review — candidate licenses (including Manic Emu and MeloNX), a 19-system coverage matrix, and per-system play-requirements are recorded, but no binaries/integration; required before real emulation.
+- Core/emulator binaries and license review — candidate licenses (including Manic Emu and MeloNX), a 19-system coverage matrix, and per-system play-requirements are recorded, but no binaries/integration; required before real emulation. Manic’s embedded target needs a source/build/framework export and AGPL/combined-work review, not just a downloaded `.app`.
 - GitHub — done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`; `gh` 2.107 is logged in as `carloshanauer25-bit`.
-- Emulator priorities (3) are resolved for the next step: Manic Emu first, MeloNX as the named Switch candidate afterward. Delta remains a smaller fallback. JIT-dependent apps (5) still need user input before Phase 5.
+- Emulator priorities (3) are resolved for the next step: Manic Emu first for embedded integration, MeloNX as the named Switch candidate afterward. Delta remains a smaller fallback. JIT-dependent apps (5) still need user input before Phase 5.
 
 ## Notes
 

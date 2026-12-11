@@ -84,6 +84,7 @@ Checks required files, the design lock, SwiftUI entry points, theme JSON, brace 
 - [docs/tasks.md](docs/tasks.md) — task statuses, decisions, blocked work.
 - [docs/PLAY_REQUIREMENTS.md](docs/PLAY_REQUIREMENTS.md) — per-system checklist of what is still needed before play.
 - [docs/CORES.md](docs/CORES.md) — candidate core/emulator registry and 19-system coverage matrix (documentation only, no binaries).
+- [docs/EMBEDDED_MANIC.md](docs/EMBEDDED_MANIC.md) — embedding requirements, blocked state, and acceptance gates for Manic Emu.
 - [docs/LICENSING.md](docs/LICENSING.md) — third-party/core licensing and game-content rules.
 
 ## Deliberately not implemented
@@ -95,7 +96,7 @@ Checks required files, the design lock, SwiftUI entry points, theme JSON, brace 
 
 ## Open decisions
 
-See [docs/tasks.md](docs/tasks.md). Remaining: JIT-dependent apps the user runs (5) and core/emulator binaries and integration (9). Emulator priorities (3) are recorded: Manic Emu first, MeloNX for Switch after; Delta remains a smaller fallback. The seven emulator candidates and their published licenses, including Manic Emu and MeloNX, plus a 19-system coverage matrix and per-system play-requirements checklist, now appear on the About page and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; no binaries, cores, or ROMs are bundled. GitHub is done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`. Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
+See [docs/tasks.md](docs/tasks.md). Remaining: JIT-dependent apps the user runs (5) and core/emulator binaries and integration (9). Emulator priorities (3) are recorded: Manic Emu first for embedded integration, MeloNX for Switch after; Delta remains a smaller fallback. The seven emulator candidates and their published licenses, including Manic Emu and MeloNX, plus a 19-system coverage matrix and per-system play-requirements checklist, now appear on the About page and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; Manic’s embedded build, AGPL review, and acceptance gates are in `docs/EMBEDDED_MANIC.md`. No binaries, cores, or ROMs are bundled. GitHub is done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`. Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
 
 ## License
 

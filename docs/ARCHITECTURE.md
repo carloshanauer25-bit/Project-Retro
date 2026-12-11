@@ -4,9 +4,15 @@
 
 Project Retro is one native iOS app that behaves like a dedicated gaming console: a customizable home menu, a game library, discovery sources, an embedded emulation platform, a local music player, and an in-app widget framework.
 
-It is not a collection of separately installed emulator apps, and it cannot replace the Home Screen or install other apps. Cores are bundled/integrated where possible; where a full emulator app is used instead, Project Retro launches it through an `EmulatorAdapter` and hands off the file. Either way, where a core or emulator app cannot run, the rest of the app must still work.
+It is not a collection of separately installed emulator apps, and it cannot replace the Home Screen or install other apps. Cores are bundled/integrated where possible; the current Manic target is embedded Manic Emu, while a full emulator app would otherwise be launched through an `EmulatorAdapter` and a file handoff. Either way, where a core or emulator app cannot run, the rest of the app must still work.
 
 **Principles:** native first (SwiftUI/AVFoundation/FileManager), modular (consoles, cores, sources, themes, widgets, music are separate modules), local-first (offline library/settings, no account required, no telemetry by default), extensible (new sources/systems without rewrites), and declarative customization (layout presets control structure; theme JSON controls appearance; they combine independently).
+
+### Embedded Manic Emu target
+
+The current Manic target is embedded Manic Emu, not a separate-app handoff. Embedding means forking/merging Manic source into Project Retro or linking a Manic-built framework/library that can run offscreen. It is not bundling Manic’s `.app` and opening it: iOS cannot host another app’s UI inside Project Retro. `CoreCatalog.manicemu` remains `isBundled: false`; `CoreRegistryManager.makeRuntime` still throws `emulatorUnavailable`; and no Manic binary, core, or framework is vendored. A companion handoff adapter exists as a fallback, but it is not embedding.
+
+Before any binary is added, the acceptance gates and license/AGPL review in `docs/EMBEDDED_MANIC.md` must be satisfied. A fork/merge or link-framework build is a combined work; AGPL-3.0 source/relinking/copyleft obligations may apply. Manic’s freemium/App Store conditions and Apple’s rules still apply. No firmware/keys/ROMs are bundled.
 
 ## 2. Module map
 

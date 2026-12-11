@@ -25,6 +25,8 @@ These are published licenses recorded from each project. They are attribution/pl
 
 Before bundling or launching a full emulator app, confirm: (1) the exact version and license, (2) whether redistribution and app-store distribution are allowed, (3) whether the app or any core requires a license fee or written permission, and (4) which attribution/notice must ship with the app.
 
+The current Manic target is embedded Manic, not a separate-app handoff. That changes the licensing review: a fork/merge or link-framework build is a combined work, and AGPL-3.0 source/relinking/copyleft obligations may apply to Project Retro. A Manic `.app` bundled and launched as a separate app is not embedding; that remains the companion handoff. See `docs/EMBEDDED_MANIC.md` for the artifact and acceptance gates. No Manic binary, core, or framework is vendored.
+
 The system coverage matrix in `docs/CORES.md` adds more candidate families. Those candidates also have their own licenses, build requirements, and distribution terms; they must be reviewed before any are bundled or launched. The per-system gap checklist is in `docs/PLAY_REQUIREMENTS.md`.
 
 ## Game content

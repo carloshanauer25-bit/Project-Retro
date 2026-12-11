@@ -53,6 +53,7 @@ Status: **implemented in SwiftUI** — app shell with six tabs, 3DS/Grid home, l
 ## Phase 5 — Emulation runtime (most difficult)
 
 - Establish the common core interface; integrate the first core.
+- Target embedded Manic Emu: require source/framework export and AGPL/combined-work review; an app bundle/handoff is not embedding (`docs/EMBEDDED_MANIC.md`).
 - Build video rendering, audio output, and input mapping.
 - Add pause/resume/reset/stop, save files, and save states.
 - Measure performance/memory; test JIT requirements in the actual sideloaded environment; provide a non-JIT fallback.
