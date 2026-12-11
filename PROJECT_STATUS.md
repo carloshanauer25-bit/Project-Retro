@@ -1,6 +1,6 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `2066d60`; emulator/license commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `d16d91c`; emulator/license commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
@@ -48,9 +48,9 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 ## Verification performed
 
-- `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 99 Swift files, 14 models, 7 protocols. Emulator catalog/license, companion handoff, system coverage, and play-requirements tests included.)
+- `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 99 Swift files, 14 models, 7 protocols. Emulator catalog/license, companion handoff, embedded Manic target, system coverage, and play-requirements tests included.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
-- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, the system-coverage commit `ad08d80`, the play-requirements commit `3447532`, and the Manic Emu/MeloNX integration commit `2066d60`, are pushed to `origin/main`.
+- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, the system-coverage commit `ad08d80`, the play-requirements commit `3447532`, the Manic Emu/MeloNX integration commit `2066d60`, the status record `2eddd80`, and the embedded Manic target commit `d16d91c`, are pushed to `origin/main`.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
 ## Consistency fixes
