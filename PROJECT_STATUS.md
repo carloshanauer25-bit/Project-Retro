@@ -1,6 +1,6 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `150e793`; the emulator/license update is a separate commit). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `150e793`; emulator/license update commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
@@ -50,7 +50,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 - `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 91 Swift files, 14 models, 7 protocols. Emulator catalog/license tests included.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
-- `git status` tracks the emulator/license update; prototype commits `04d7610`, `4edb643`, and `150e793` are pushed to `origin/main` at `150e793`.
+- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, are pushed to `origin/main`.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
 ## Consistency fixes
