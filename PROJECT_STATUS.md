@@ -1,6 +1,6 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `150e793`; emulator/license update commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `ad08d80`; emulator/license commit `a26a25f` is also pushed). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
@@ -39,7 +39,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 ## What is intentionally deferred
 
-- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses are recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; no core binaries are vendored, and none may be added without license/redistribution review.
+- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses and a 19-system coverage matrix are recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; no core binaries are vendored, and none may be added without license/redistribution review.
 - **Sources/downloads**: site-specific adapters and parsers, extraction, and a full in-app store. The JSON catalog adapter, unified search, download manager with checksum verification, and cancellation/retry exist; remote fetch/failure paths are not exhaustively tested.
 - **Music**: background audio, gapless/seek edge cases, and external service integrations. Local playback, playlists, import, Now Playing Info, and auto-next exist.
 - **Advanced home customization**: user-defined layouts, folders, drag-and-drop, icon packs, multiple pages, and per-layout grid sizes. The add/remove/reorder widget editor and two presets exist.
@@ -50,7 +50,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 - `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 94 Swift files, 14 models, 7 protocols. Emulator catalog/license and system coverage tests included.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
-- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, are pushed to `origin/main`.
+- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, and the system-coverage commit `ad08d80`, are pushed to `origin/main`.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
 ## Consistency fixes
@@ -77,7 +77,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 | 7 | Ambition | Resolved: combination, useful first |
 | 8 | Frontend design skill | Resolved: Parts 0–4 plus newly added Part 5 (Swift Testing/XCUITest); frontend only |
 | 9 | Core/emulator binaries and licenses | **Blocked** — candidate licenses recorded; human approval/license review required before binaries/integration |
-| 10 | GitHub repository | **Done** — pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`). |
+| 10 | GitHub repository | **Done** — pushed through `ad08d80` to public `carloshanauer25-bit/Project-Retro` (`origin/main`). |
 
 Blocked on external inputs: Mac/Xcode build machine, core/emulator binaries and license review. Candidate licenses are recorded on About and in the docs; GitHub is pushed; no GitHub action remains.
 
