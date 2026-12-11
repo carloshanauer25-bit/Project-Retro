@@ -4,7 +4,7 @@ A native iOS app that turns an iPhone into a dedicated gaming console / home-men
 
 Project Retro is one app, not a collection of emulator apps. Cores and emulator apps sit behind service interfaces so the library, home menu, and settings remain useful even when a core cannot run on a device.
 
-**Status: Prototype 0.1 vertical slice implemented in SwiftUI.** The app shell, 3DS-style home, library, game details, import flow, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, layout switching, theme JSON, and six unit-test suites are in the repo. The About page records five emulator candidates with published licenses and a 19-system coverage matrix of candidate emulator families. It has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. Build and testing happen on a Mac with Xcode and an iPhone 15 inside LiveContainer + SideStore.
+**Status: Prototype 0.1 vertical slice implemented in SwiftUI.** The app shell, 3DS-style home, library, game details, import flow, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, layout switching, theme JSON, and six unit-test suites are in the repo. The About page records five emulator candidates with published licenses, a 19-system coverage matrix, and a per-system “what you still need to play” checklist. It has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. Build and testing happen on a Mac with Xcode and an iPhone 15 inside LiveContainer + SideStore.
 
 ## What is in the 0.1 slice
 
@@ -82,6 +82,7 @@ Checks required files, the design lock, SwiftUI entry points, theme JSON, brace 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modules, data models, service boundaries, emulation/source design, iOS constraints.
 - [docs/MILESTONES.md](docs/MILESTONES.md) — phases, 1.0 checklist, risks.
 - [docs/tasks.md](docs/tasks.md) — task statuses, decisions, blocked work.
+- [docs/PLAY_REQUIREMENTS.md](docs/PLAY_REQUIREMENTS.md) — per-system checklist of what is still needed before play.
 - [docs/CORES.md](docs/CORES.md) — candidate core/emulator registry and 19-system coverage matrix (documentation only, no binaries).
 - [docs/LICENSING.md](docs/LICENSING.md) — third-party/core licensing and game-content rules.
 
@@ -94,7 +95,7 @@ Checks required files, the design lock, SwiftUI entry points, theme JSON, brace 
 
 ## Open decisions
 
-See [docs/tasks.md](docs/tasks.md). Remaining: emulator priorities (3), JIT-dependent apps the user runs (5), and core/emulator binaries and integration (9). The five emulator candidates and their published licenses, plus a 19-system coverage matrix, now appear on the About page and in `docs/CORES.md` / `docs/LICENSING.md`; no binaries, cores, or ROMs are bundled. GitHub is done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`. Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
+See [docs/tasks.md](docs/tasks.md). Remaining: emulator priorities (3), JIT-dependent apps the user runs (5), and core/emulator binaries and integration (9). The five emulator candidates and their published licenses, plus a 19-system coverage matrix and per-system play-requirements checklist, now appear on the About page and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; no binaries, cores, or ROMs are bundled. GitHub is done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`. Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
 
 ## License
 

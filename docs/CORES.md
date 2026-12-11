@@ -42,6 +42,8 @@ This matrix covers the systems the full product vision calls for. It is not a cl
 
 Optional extras are included because they are useful catalog data, not because they are built.
 
+See `docs/PLAY_REQUIREMENTS.md` for the per-system checklist of what is still needed before a system can be played.
+
 ## Architecture distinction
 
 - **Embedded core** (e.g. a libretro core): needs an `EmulatorCoreRuntime` implementation, video/audio/input bridge, save-state support, and JIT/non-JIT handling. Highest integration effort.

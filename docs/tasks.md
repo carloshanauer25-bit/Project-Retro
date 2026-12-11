@@ -92,7 +92,7 @@ Source adapters must implement the site's actual structure; a bare URL is not a 
 
 ## Phase 5 — Emulation runtime (most difficult)
 
-- [x] Record the candidate emulator list, published licenses, integration mode, and a 19-system coverage matrix on About and in `docs/CORES.md`; no binaries or integration yet.
+- [x] Record the candidate emulator list, published licenses, integration mode, a 19-system coverage matrix, and per-system play-requirements on About and in `docs/CORES.md` / `docs/PLAY_REQUIREMENTS.md`; no binaries or integration yet.
 - [ ] Establish the core runtime/adapter interfaces and core registry.
 - [ ] Integrate one core; build video rendering, audio output, input mapping.
 - [ ] Implement pause/resume/reset/stop, save files, and save states.
@@ -150,7 +150,7 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 | 6 | Visual style | Apple-like minimal / cyberpunk / Nothing OS / Linux rice-terminal / custom experimental | Loud; Midnight default, Paper alternate | `[x]` resolved in design.md |
 | 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[x]` resolved |
 | 8 | Frontend design skill | Pending `skill.md` | Provided/absorbed: Parts 0–4 + Part 5 (Swift Testing/XCUITest) added | `[x]` resolved |
-| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Candidate licenses recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; no binaries and no integration yet. Human must approve/license review. | `[~]` blocked |
+| 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Candidate licenses, a 19-system coverage matrix, and per-system play-requirements are recorded on About and in `docs/CORES.md` / `docs/PLAY_REQUIREMENTS.md` / `docs/LICENSING.md`; no binaries and no integration yet. Human must approve/license review. | `[~]` blocked |
 | 10 | GitHub repository | Create/push `Project-Retro` | Pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`) | `[x]` done |
 
 ## Blocked / waiting on

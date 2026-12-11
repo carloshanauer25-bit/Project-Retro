@@ -34,6 +34,9 @@ struct SettingsView: View {
                     DisclosureGroup("System coverage (\(SystemCoverageCatalog.entries.count) systems)") {
                         SystemCoverageSection()
                     }
+                    DisclosureGroup("What you still need to play (\(PlayRequirementsCatalog.entries.count) systems)") {
+                        PlayRequirementsSection()
+                    }
                 }
 
                 Section {
