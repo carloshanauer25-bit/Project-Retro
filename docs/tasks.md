@@ -151,7 +151,7 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 | 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[x]` resolved |
 | 8 | Frontend design skill | Pending `skill.md` | Provided/absorbed: Parts 0–4 + Part 5 (Swift Testing/XCUITest) added | `[x]` resolved |
 | 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Candidate licenses, a 19-system coverage matrix, and per-system play-requirements are recorded on About and in `docs/CORES.md` / `docs/PLAY_REQUIREMENTS.md` / `docs/LICENSING.md`; no binaries and no integration yet. Human must approve/license review. | `[~]` blocked |
-| 10 | GitHub repository | Create/push `Project-Retro` | Pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`) | `[x]` done |
+| 10 | GitHub repository | Create/push `Project-Retro` | Pushed through `3447532` to public `carloshanauer25-bit/Project-Retro` (`origin/main`) | `[x]` done |
 
 ## Blocked / waiting on
 
