@@ -10,7 +10,7 @@ Phase plan derived from the project brief. Each phase has a deliverable and a co
 
 **Blocked on:** Mac/Xcode to generate, build, sign, and run the app on the iPhone 15 inside LiveContainer + SideStore; this container has no Swift/Xcode toolchain. `design.md` is locked for UI/layout/theme design.
 
-**Status:** implemented in SwiftUI — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, theme JSON, layout switching, demo data, and five unit-test suites. The About page records five emulator candidates and their published licenses. Build, signing, device install, and the acceptance test remain.
+Status: **implemented in SwiftUI** — app shell with six tabs, 3DS/Grid home, library/details/manual metadata/collections, import with managed copies and SHA-256, local music player, JSON catalog discovery/downloads, widget editor, JSON persistence, theme JSON, layout switching, demo data, and six unit-test suites. The About page records five emulator candidates and their published licenses, plus a 19-system coverage matrix. Build, signing, device install, and the acceptance test remain.
 
 **Exit criteria:** a built, installed app where a legally imported game survives a full app termination and the selected home layout persists.
 

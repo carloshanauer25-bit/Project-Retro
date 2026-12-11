@@ -31,6 +31,9 @@ struct SettingsView: View {
                     LabeledContent("Version", value: "0.1.0")
                     Text("No emulator binaries, cores, or ROMs are bundled. The emulator candidates and their published licenses are listed below for attribution and integration planning.")
                     EmulatorLicenseSection()
+                    DisclosureGroup("System coverage (\(SystemCoverageCatalog.entries.count) systems)") {
+                        SystemCoverageSection()
+                    }
                 }
 
                 Section {

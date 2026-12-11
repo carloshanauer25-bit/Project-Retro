@@ -14,6 +14,34 @@ The brief and chat name these candidates: **Delta, PPSSPP, RetroArch, DolfiniOS,
 
 Licenses are recorded from each project's published license terms. They are not legal clearance and do not grant a redistribution right.
 
+## System coverage matrix (data only, no binaries)
+
+This matrix covers the systems the full product vision calls for. It is not a claim that every candidate has an iOS build, a JIT path, or a usable core for this app. Every entry is still “not bundled / not integrated.”
+
+| System | Candidate emulator families | Notes |
+|---|---|---|
+| NES | Nestopia UE, Mesen, FCEUmm | Core/frontend candidates; no runtime bundled. |
+| SNES | Snes9x, bsnes, Mesen-S | Core/frontend candidates; device/JIT checks. |
+| Game Boy / Game Boy Color | SameBoy, Gambatte | Core/frontend candidates; compatibility checks. |
+| Game Boy Advance | mGBA, VBA-M | Core/frontend candidates; save-state/input checks. |
+| Nintendo DS | melonDS, DeSmuME, NooDS | Core/frontend candidates; enhancements/multiplayer checks. |
+| Nintendo 64 | Mupen64Plus, simple64, parallel-n64 | Core/frontend candidates; accuracy/audio/JIT checks. |
+| GameCube / Wii | Dolphin | Full-app/core candidates; Dolphin-based iOS builds need review. |
+| Nintendo 3DS | Azahar | Full-app/core candidate; content handling needs review. |
+| Nintendo Switch | Ryujinx, Sudachi, Yuzu | Legal/license/project-availability review required; no ROMs/keys. |
+| PlayStation | DuckStation, Beetle PSX, SwanStation | Core/frontend candidates; disc/BIOS/legal handling checks. |
+| PlayStation 2 | PCSX2 | Full-app/core candidate; desktop-first project needs iOS/toolchain verification. |
+| PlayStation Portable | PPSSPP | Full-app candidate; JIT requirement needs verification. |
+| Sega Master System / Game Gear | Genesis Plus GX, Kega Fusion | Core/frontend candidates; Kega Fusion terms need review. |
+| Sega Genesis / Mega Drive | BlastEm, Genesis Plus GX, Picodrive | Core/frontend candidates; BIOS/license/accuracy checks. |
+| Sega CD | Genesis Plus GX, Picodrive | Core/frontend candidates; CD/ROM handling checks. |
+| Sega Saturn | Yabause, Mednafen | Full-app/core candidates; complex behavior/performance checks. |
+| Sega Dreamcast | Flycast, Redream | Full-app/core candidates; Redream terms and NAND/legal handling need review. |
+| MS-DOS / PC | DOSBox-X, DOSBox Staging, PCem | DOS environment required; not a bare ROM import. |
+| Arcade | MAME, FinalBurn Neo, FBNeo | MAME is large/build/license sensitive; no ROMs or dumps. |
+
+Optional extras are included because they are useful catalog data, not because they are built.
+
 ## Architecture distinction
 
 - **Embedded core** (e.g. a libretro core): needs an `EmulatorCoreRuntime` implementation, video/audio/input bridge, save-state support, and JIT/non-JIT handling. Highest integration effort.
