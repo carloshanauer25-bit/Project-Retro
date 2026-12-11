@@ -1,6 +1,6 @@
 # Project Retro — Status
 
-Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, no remote). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
+Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, remote `https://github.com/carloshanauer25-bit/Project-Retro.git`, public, pushed at `150e793`). Copies of this file and `NEXT_STEPS.md` also live in `/opt/data/workspace/project_retro/`.
 
 ## Where things stand
 
@@ -50,7 +50,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 - `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 89 Swift files, 14 models, 7 protocols.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
-- `git status` clean; latest prototype slice is committed as `c0a1226` ("Implement Project Retro prototype 0.1 slice"). GitHub push is pending authentication.
+- `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793` are pushed to `origin/main` at `150e793`.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
 
 ## Consistency fixes
@@ -77,9 +77,9 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 | 7 | Ambition | Resolved: combination, useful first |
 | 8 | Frontend design skill | Resolved: Parts 0–4 plus newly added Part 5 (Swift Testing/XCUITest); frontend only |
 | 9 | Core/emulator binaries and licenses | **Blocked** — human approval/license review required |
-| 10 | GitHub repository | **Pending** — `gh` 2.107 installed; login/auth and repo creation not done. Default target: private `Project-Retro`. |
+| 10 | GitHub repository | **Done** — pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`). |
 
-Blocked on external inputs: Mac/Xcode build machine, core/emulator binaries and license review, GitHub credentials/repo creation.
+Blocked on external inputs: Mac/Xcode build machine, core/emulator binaries and license review. GitHub is pushed; no GitHub action remains.
 
 ## Recommended order of work
 

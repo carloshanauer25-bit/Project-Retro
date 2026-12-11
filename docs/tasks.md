@@ -150,13 +150,13 @@ This phase requires a Mac/Xcode build, a real iPhone 15, LiveContainer + SideSto
 | 7 | Ambition | Useful / technically impressive / original / combination | Combination, useful first | `[x]` resolved |
 | 8 | Frontend design skill | Pending `skill.md` | Provided/absorbed: Parts 0–4 + Part 5 (Swift Testing/XCUITest) added | `[x]` resolved |
 | 9 | Core/emulator binaries and licenses | Which cores to bundle, license/toolchain constraints | Human must provide/approve; no copyrighted content | `[~]` blocked |
-| 10 | GitHub repository | Create/push `Project-Retro` | Human has permission; environment has no `gh`/auth | `[?]` human action |
+| 10 | GitHub repository | Create/push `Project-Retro` | Pushed `150e793` to public `carloshanauer25-bit/Project-Retro` (`origin/main`) | `[x]` done |
 
 ## Blocked / waiting on
 
 - Mac + Xcode — required to generate/build/sign the app and run it on the iPhone 15 inside LiveContainer + SideStore.
 - Core/emulator binaries and license review — required before any real emulation.
-- GitHub credentials/repo creation — `gh` is not installed and there is no GitHub authentication in this environment; the repo is local-only.
+- GitHub — done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`; `gh` 2.107 is logged in as `carloshanauer25-bit`.
 - Emulator priorities (3) and JIT-dependent apps (5) still need user input before Phase 5.
 
 ## Notes

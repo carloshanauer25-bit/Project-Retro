@@ -94,7 +94,7 @@ Checks required files, the design lock, SwiftUI entry points, theme JSON, brace 
 
 ## Open decisions
 
-See [docs/tasks.md](docs/tasks.md). Remaining: emulator priorities (3), JIT-dependent apps the user runs (5), core/emulator binaries and licenses (9), and GitHub repo creation/push (10). Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
+See [docs/tasks.md](docs/tasks.md). Remaining: emulator priorities (3), JIT-dependent apps the user runs (5), and core/emulator binaries and licenses (9). GitHub is done: `150e793` is pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`. Play behavior, ROM storage, essential features, visual style, ambition, and the frontend design skill are resolved in the requirements/design lock; manual metadata editing, collections, local music playback, and JSON catalog/downloads are built in 0.1.
 
 ## License
 
