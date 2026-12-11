@@ -4,7 +4,7 @@ Snapshot: 2026-12-11. Repo: `/opt/data/workspace/Project-Retro` (branch `main`, 
 
 ## Where things stand
 
-Project Retro now has a **Prototype 0.1 SwiftUI vertical slice**, not just a scaffold. The repo contains 97 Swift files: the original 14 models and 7 service protocols, plus app entry, dependency container, root navigation, Home/Library/Settings/Discover/Music views, theme tokens/catalog/JSON, layout presets, JSON persistence, file import with SHA-256, sample data, and unit tests.
+Project Retro now has a **Prototype 0.1 SwiftUI vertical slice**, not just a scaffold. The repo contains 99 Swift files: the original 14 models and 7 service protocols, plus app entry, dependency container, root navigation, Home/Library/Settings/Discover/Music views, theme tokens/catalog/JSON, layout presets, JSON persistence, file import with SHA-256, sample data, and unit tests.
 
 The app has not been compiled, signed, or run on iOS. This container has no Swift/Xcode toolchain. Validation is structural plus documentation; the Mac/Xcode build and iPhone 15/LiveContainer test are still required.
 
@@ -39,7 +39,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 ## What is intentionally deferred
 
-- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses (including Manic Emu), a 19-system coverage matrix, and per-system play-requirements checklists are recorded on About and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; no core binaries are vendored, and none may be added without license/redistribution review.
+- **Emulation**: runtime implementation, cores/emulator apps, video/audio/input bridges, save-state execution, launch adapters, JIT/non-JIT behavior, performance measurement. Save-state storage and UI exist behind the interfaces, but no runtime can execute them. Candidate licenses (including Manic Emu and MeloNX), a 19-system coverage matrix, and per-system play-requirements checklists are recorded on About and in `docs/CORES.md`, `docs/PLAY_REQUIREMENTS.md`, and `docs/LICENSING.md`; a companion handoff adapter can launch an installed Manic Emu with a user file, but no emulator is embedded or bundled.
 - **Sources/downloads**: site-specific adapters and parsers, extraction, and a full in-app store. The JSON catalog adapter, unified search, download manager with checksum verification, and cancellation/retry exist; remote fetch/failure paths are not exhaustively tested.
 - **Music**: background audio, gapless/seek edge cases, and external service integrations. Local playback, playlists, import, Now Playing Info, and auto-next exist.
 - **Advanced home customization**: user-defined layouts, folders, drag-and-drop, icon packs, multiple pages, and per-layout grid sizes. The add/remove/reorder widget editor and two presets exist.
@@ -48,7 +48,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 
 ## Verification performed
 
-- `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 97 Swift files, 14 models, 7 protocols. Emulator catalog/license, system coverage, and play-requirements tests included.)
+- `python3 Scripts/verify_scaffold.py` → exits 0: “OK: prototype structure verified; design locked; no build artifacts present.” (79 required files, 99 Swift files, 14 models, 7 protocols. Emulator catalog/license, companion handoff, system coverage, and play-requirements tests included.)
 - Brace/parenthesis balance checked across all Swift files by the verifier.
 - `git status` clean; prototype commits `04d7610`, `4edb643`, and `150e793`, plus the emulator/license commit `a26a25f`, the system-coverage commit `ad08d80`, and the play-requirements commit `3447532`, are pushed to `origin/main`.
 - No Swift compiler/toolchain exists here, so nothing was compiled, signed, or run on iOS. All validation is structural and documentation-based.
@@ -56,7 +56,7 @@ The app has not been compiled, signed, or run on iOS. This container has no Swif
 ## Consistency fixes
 
 1. `README.md` no longer claims “scaffold only / no UI”; it describes the 0.1 slice and the Mac-only build gap.
-2. `PROJECT_STATUS.md` counts and states are updated from 36 Swift/14 models/7 protocols to 97 Swift files and the new files.
+2. `PROJECT_STATUS.md` counts and states are updated from 36 Swift/14 models/7 protocols to 99 Swift files and the new files.
 3. `NEXT_STEPS.md` now starts with the Mac build/run and fix-compile loop instead of “nothing UI-related can start.”
 4. `docs/tasks.md` Prototype 0.1 items are marked complete where the code exists; device/acceptance and remaining library/extraction work stay open.
 5. Decision 6 (visual style) is resolved by `design.md` (Loud, Midnight/Paper); decision 8 (frontend design skill) is resolved by adding Part 5 to `SKILL.md` and absorbing Parts 0–5 for frontend work.

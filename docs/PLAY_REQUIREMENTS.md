@@ -25,7 +25,7 @@ This is the gap between the current 0.1 prototype and a system that can actually
 | Nintendo 64 | Mupen64Plus, simple64, or parallel-n64 | Runtime/build/integration, accuracy/audio/JIT, launch/config, save states, performance checks. No ROM. |
 | GameCube / Wii | Dolphin / DolphiniOS | iOS/JIT-capable build/integration, launch/config, save states, BIOS/Wii NAND handling where required. No BIOS/firmware/ROM. |
 | Nintendo 3DS | Azahar | Runtime/build/integration, CIA/eShop/content handling, launch/config, save states, firmware/keys handling if required. No firmware/keys/ROM. |
-| Nintendo Switch | Ryujinx, Sudachi, or Yuzu | Source/build/license and project-availability review, iOS arm64 build and JIT/non-JIT test, launch/config, save states, per-game setup. No firmware/keys/ROM. Legal/distribution review is still required before shipping. |
+| Nintendo Switch | MeloNX (Ryujinx-based, GPLv3), Ryujinx, Sudachi, or Yuzu | Source/build/license and project-availability review, iOS arm64 build and JIT/non-JIT test, launch/config, save states, per-game setup. No firmware/keys/ROM. Legal/distribution review is still required before shipping. |
 | PlayStation | DuckStation, Beetle PSX, or SwanStation | Runtime/build/integration, disc/BIOS/legal handling, launch/config, save states, performance checks. No BIOS/firmware/ROM. |
 | PlayStation 2 | PCSX2 | Runtime/build/integration, desktop-first project iOS/toolchain verification, launch/config, save states, BIOS/disc handling where required. No BIOS/firmware/ROM. |
 | PlayStation Portable | PPSSPP | Runtime/build/integration, JIT/non-JIT verification, launch/config, save states, firmware handling where required. No firmware/ROM. |
@@ -41,4 +41,5 @@ This is the gap between the current 0.1 prototype and a system that can actually
 
 - Bundling emulator code is not the same as bundling ROMs, firmware, or keys. Emulator licenses and distribution rules still need review, especially for Switch and other newer projects.
 - “Legal in principle” does not mean “cleared for this app, this version, this platform, and this jurisdiction.” The specific build, license, and shipping terms must be checked.
+- Manic Emu is an all-in-one app, not a drop-in runtime for this app. The realistic first integration is a companion handoff: hand the user-owned file to Manic Emu for import/launch, or use its URL scheme for a game already in Manic’s library. That is not the same as embedding Manic Emu or making Project-Retro the emulator. Third-party notes mention `manicemu://<gameId>` and app group `group.aoshuang.manicemu`; treat those as unverified until tested against a signed build.
 - The first playable milestone should be one console with a legally obtained game, a verified runtime/launch path, save/restore, and device testing. Multi-system can come after that.

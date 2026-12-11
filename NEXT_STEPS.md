@@ -1,6 +1,6 @@
 # Project Retro — Next steps
 
-**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (commit `150e793` plus emulator/license/system-coverage/play-requirements updates, pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`). 97 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and six unit-test suites. The About page lists six emulator candidates with published licenses, including Manic Emu, a 19-system coverage matrix, and a per-system play-requirements checklist. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
+**Where things stand:** Prototype 0.1 SwiftUI slice is implemented in `/opt/data/workspace/Project-Retro` (commit `150e793` plus emulator/license/system-coverage/play-requirements updates, pushed to public `carloshanauer25-bit/Project-Retro` on `origin/main`). 97 Swift files include six-tab navigation, Home/Library/Settings/Discover/Music, local AVFoundation music playback, JSON catalog discovery with checksum-verified downloads, widget editor, manual metadata/collections editing, JSON persistence, managed imports with SHA-256 duplicate detection, theme JSON, layout presets, demo data, and unit-test suites. The About page lists seven emulator candidates with published licenses, including Manic Emu and MeloNX, a 19-system coverage matrix, and a per-system play-requirements checklist. `design.md` is locked and `python3 Scripts/verify_scaffold.py` passes structurally.
 
 The app has **not** been compiled, signed, or run on iOS: this container has no Swift/Xcode toolchain. The next step is the Mac, then real-device acceptance testing.
 
@@ -14,12 +14,12 @@ The app has **not** been compiled, signed, or run on iOS: this container has no 
 6. **Phase 2 — library/file manager.** ZIP/folder imports, multi-disc grouping, external metadata matching, and storage management; manual metadata editing, collections, artwork/case-art, duplicate detection, and playtime already exist.
 7. **Phase 3 — home/themes.** User-defined layouts, folders/pages/dock, saved user layouts, theme assets, and advanced widget behavior; two presets, a 13-kind widget framework, and an add/remove/reorder editor already exist.
 8. **Phase 4 — discover/sources.** Site-specific adapters and parsers, extraction, and a full in-app store; the JSON catalog adapter, unified search, download manager with checksum verification/cancellation/retry, and add-source form already exist, while extraction remains.
-9. **Phase 5 — emulation, one core only.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore. Save-state storage/UI and core interfaces exist; runtime/cores do not.
+9. **Phase 5 — emulation, Manic Emu first.** After decisions 3/5 and license review; real-device JIT/non-JIT test inside LiveContainer + SideStore. The companion handoff adapter can hand a user file to installed Manic Emu for import/launch; it is not an embedded runtime. Start with one representative Manic-supported system and a legally owned file.
 10. **Phases 6–8** — additional systems/features, advanced widgets and music polish, cleanup/release prep; local playback, playlists, and import are built.
 
 ## Decisions still needed from the user
 
-- Emulator priorities (3): Delta first, with Manic Emu as the broader all-in-one candidate for arcade/MS-DOS coverage; licenses are recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; integration still needs approval.
+- Emulator priorities (3): Manic Emu first for companion handoff/integration; MeloNX for Switch after; Delta remains a smaller fallback. Licenses are recorded on About and in `docs/CORES.md`/`docs/LICENSING.md`; the handoff adapter is implemented but unverified on device.
 - JIT-dependent apps the user runs (5): UTM, Dolphin, PlayStation/Nintendo emulators, other.
 - Core/emulator binaries and licenses (9): candidate licenses are listed; which cores to bundle; human approval/license review required.
 - GitHub repository (10): done — pushed commit `150e793` to public `carloshanauer25-bit/Project-Retro` on `origin/main`. `gh` 2.107 is logged in as `carloshanauer25-bit`.

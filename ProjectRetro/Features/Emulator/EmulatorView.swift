@@ -111,6 +111,12 @@ struct EmulatorView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(selectedGameID == nil)
+
+            Button("Hand off to Manic Emu") {
+                handOffToManic()
+            }
+            .buttonStyle(.bordered)
+            .disabled(selectedGameID == nil)
         }
         .padding(16)
         .background(tokens.surface, in: RoundedRectangle(cornerRadius: 18))
@@ -223,6 +229,38 @@ struct EmulatorView: View {
         }
         .padding(16)
         .background(tokens.surface, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func handOffToManic() {
+        guard let gameID = selectedGameID else {
+            alertMessage = "Choose a game first."
+            return
+        }
+        let files = container.libraryStore.files().filter { $0.gameID == gameID }
+        guard let file = files.first else {
+            alertMessage = "Attach a game file first."
+            return
+        }
+        guard let game = games.first(where: { $0.id == gameID }) else {
+            alertMessage = "Choose a game first."
+            return
+        }
+
+        Task { @MainActor in
+            do {
+                let result = try await CompanionEmulator.manicEmu.launch(
+                    EmulationTarget(gameID: game.id, fileURL: file.url, systemID: game.systemID)
+                )
+                switch result {
+                case .launched:
+                    alertMessage = "Handing \(file.displayName) to Manic Emu. If it does not open, open Manic Emu and import the file manually."
+                case .requiresManualLaunch:
+                    alertMessage = "Manic Emu did not accept the handoff. Open Manic Emu and import \(file.displayName) manually."
+                }
+            } catch {
+                alertMessage = error.localizedDescription
+            }
+        }
     }
 
     private func tryConstructRuntime() {

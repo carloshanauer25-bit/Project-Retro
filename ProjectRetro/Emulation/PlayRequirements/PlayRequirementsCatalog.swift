@@ -87,7 +87,7 @@ public enum PlayRequirementsCatalog {
         PlayRequirementEntry(
             id: "switch",
             systemName: "Nintendo Switch",
-            candidateEmulator: "Ryujinx, Sudachi, or Yuzu",
+            candidateEmulator: "MeloNX (Ryujinx-based, GPLv3), Ryujinx, Sudachi, or Yuzu",
             stillNeeded: "Emulator source/build/license and project-availability review, iOS arm64 build and JIT/non-JIT test, launch/config, save states, and per-game setup. No firmware/keys or ROM is bundled. Legal/distribution review is still required before shipping."
         ),
         PlayRequirementEntry(

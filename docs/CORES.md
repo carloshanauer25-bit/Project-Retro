@@ -2,12 +2,13 @@
 
 Documentation only. No core binaries, emulator apps, frameworks, or ROMs are vendored or downloaded.
 
-The brief and chat name these candidates: **Delta, Manic Emu, PPSSPP, RetroArch, DolfiniOS, Provenance** (plus "other"). The published license is recorded below for attribution; exact system support, redistribution rights, and iOS 26/JIT behavior still need verification before integration. The earlier "DolfiNOS / Dreamcast" entry was wrong: the iOS GameCube/Wii project is DolphiniOS.
+The brief and chat name these candidates: **Delta, Manic Emu, MeloNX, PPSSPP, RetroArch, DolfiniOS, Provenance** (plus "other"). The published license is recorded below for attribution; exact system support, redistribution rights, and iOS 26/JIT behavior still need verification before integration. The earlier "DolfiNOS / Dreamcast" entry was wrong: the iOS GameCube/Wii project is DolphiniOS.
 
 | Candidate | Published license | Likely role | Integration status | Notes / blockers |
 |---|---|---|---|---|
 | Delta | AGPL-3.0 | Mobile emulator for handheld/retro systems | Not added | Full-emulator app integration (adapter/launch), not necessarily a raw core. Original-code permission and App Store conditions must be honored; cores/dependencies retain their own licenses. |
-| Manic Emu | AGPL-3.0; bundled cores/dependencies vary | All-in-one frontend with broad system coverage | Not added | Open-source all-in-one iOS frontend with cores and dedicated emulators. Broader than Delta, including arcade and MS-DOS; no Switch in current supported list. Some platforms rely on external emulators. Verify build/toolchain, redistribution, and third-party terms. No ROMs/ISOs/BIOS included. |
+| Manic Emu | AGPL-3.0; bundled cores/dependencies vary | All-in-one frontend with broad system coverage | Companion handoff adapter; no embedded runtime | Open-source all-in-one iOS frontend with cores and dedicated emulators. Broader than Delta, including arcade and MS-DOS; no Switch in current supported list. Some platforms rely on external emulators. The app can hand a user file to Manic Emu for import/launch; it does not embed Manic. Verify build/toolchain, redistribution, file UTI, and third-party terms. No ROMs/ISOs/BIOS included. |
+| MeloNX | GPL-3.0 | Nintendo Switch emulator built on Ryujinx | Named Switch candidate; companion adapter stub | Open-source Switch emulator for iPhone/iPad, iPhone 11 or later per its site; Ryujinx-based code and dependencies have separate terms. `atariemulator://` is reported by third-party integration work as its URL scheme; verify on device. Legal/availability review still required; no firmware/keys/ROM included. |
 | PPSSPP | GPL-2.0-or-later | PSP emulator | Not added | Full-emulator app; PSP may not require JIT for full speed on modern iPhones — verify. |
 | RetroArch | GPL-3.0 frontend; cores vary | Multi-system frontend with libretro cores | Not added | Frontend and individual cores are separate decisions; each core has its own license/build. Some cores are non-commercial or restricted; do not assume all are usable. |
 | DolfiniOS | GPL-2.0-or-later / GPLv3-compatible aggregate | GameCube/Wii emulator | Not added | Full-emulator app based on Dolphin. Corrects the old Dreamcast note. Verify iOS 26 compatibility, JIT, and redistribution. |
@@ -15,7 +16,7 @@ The brief and chat name these candidates: **Delta, Manic Emu, PPSSPP, RetroArch,
 
 Licenses are recorded from each project's published license terms. They are not legal clearance and do not grant a redistribution right.
 
-Practical comparison: Delta is a focused iOS app for NES/SNES/N64/GB/GBC/GBA/DS and Genesis (beta). Manic Emu is broader, with Wii/GameCube/3DS/PSP/Saturn/Dreamcast/arcade/MS-DOS coverage, but its current supported list still does not include Switch. Neither candidate is bundled or launched here; both need build/toolchain and license/redistribution review. Switch still needs a separate candidate/runtime decision.
+Practical comparison: Delta is a focused iOS app for NES/SNES/N64/GB/GBC/GBA/DS and Genesis (beta). Manic Emu is broader, with Wii/GameCube/3DS/PSP/Saturn/Dreamcast/arcade/MS-DOS coverage, but its current supported list still does not include Switch. MeloNX is the Switch-specific Ryujinx-based path (GPLv3), with separate availability/legal/platform review. Manic Emu has a companion handoff adapter; MeloNX is a named Switch candidate with a companion adapter stub. Neither emulator is bundled or embedded here; all need build/toolchain and license/redistribution review. Switch still needs a separate runtime decision, with MeloNX as the named next candidate.
 
 ## System coverage matrix (data only, no binaries)
 

@@ -17,6 +17,7 @@ These are published licenses recorded from each project. They are attribution/pl
 |---|---|---|
 | Delta | AGPL-3.0 | Full emulator app with its own cores and dependencies. Delta's original-code permission and Apple App Store conditions must be honored. Cores/dependencies have separate licenses. |
 | Manic Emu | AGPL-3.0; bundled cores/dependencies vary | Open-source all-in-one frontend with broad coverage, including arcade and MS-DOS; no Switch in its current supported list. Some platforms use external emulators. Verify build/toolchain, redistribution, and third-party terms. No ROMs/ISOs/BIOS included. |
+| MeloNX | GPL-3.0 | Open-source Switch emulator based on Ryujinx; Ryujinx-based code and dependencies have separate terms. Verify iOS build, JIT/non-JIT behavior, availability, and redistribution. No firmware/keys/ROM included. |
 | PPSSPP | GPL-2.0-or-later | Full emulator app. PSP may not require JIT for full speed on modern iPhones; verify. |
 | RetroArch | GPL-3.0 frontend; cores vary | Frontend is GPL-3.0; the libretro API is MIT. Individual cores vary, including some non-commercial or restricted cores. Do not assume every core is redistributable. |
 | DolfiniOS | GPL-2.0-or-later / GPLv3-compatible aggregate | Full emulator app based on Dolphin. This corrects the earlier "DolfiNOS / Dreamcast" entry; it is for GameCube/Wii. |

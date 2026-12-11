@@ -89,8 +89,8 @@ public enum SystemCoverageCatalog {
             id: "switch",
             systemName: "Nintendo Switch",
             family: "Nintendo home/handheld hybrid",
-            candidateEmulators: ["Ryujinx", "Sudachi", "Yuzu"],
-            notes: "Legal/license/project-availability review required; no ROMs or keys are included."
+            candidateEmulators: ["MeloNX", "Ryujinx", "Sudachi", "Yuzu"],
+            notes: "Legal/license/project-availability review required; MeloNX is Ryujinx-based and GPLv3; no ROMs or keys are included."
         ),
         SystemCoverageEntry(
             id: "ps1",

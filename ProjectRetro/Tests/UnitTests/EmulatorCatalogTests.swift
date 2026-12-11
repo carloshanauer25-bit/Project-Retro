@@ -20,6 +20,15 @@ struct EmulatorCatalogTests {
         #expect(systems == ["gc", "wii"])
     }
 
+    @Test("MeloNX is recorded as the Switch candidate")
+    func meloNXSwitchCandidate() {
+        let candidate = CoreCatalog.candidate(for: "melonx")
+        #expect(candidate != nil)
+        #expect(candidate?.license.contains("GPL-3.0") == true)
+        #expect(candidate?.isBundled == false)
+        #expect(candidate?.supportedSystems == ["switch"])
+    }
+
     @Test("Manic Emu is recorded as the broad-coverage candidate")
     func manicEmuCoverage() {
         let candidate = CoreCatalog.candidate(for: "manicemu")

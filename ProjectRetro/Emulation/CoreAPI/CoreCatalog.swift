@@ -56,6 +56,16 @@ public enum CoreCatalog {
             notes: "Open-source all-in-one iOS frontend with cores and dedicated emulators. It does not include ROMs/ISOs/BIOS. Broader coverage than Delta, including arcade and MS-DOS, but not Switch in the current supported list; some platforms rely on external emulators. Verify build/toolchain, redistribution, and third-party terms."
         ),
         CandidateCore(
+            id: "melonx",
+            name: "MeloNX",
+            kind: "Nintendo Switch (Ryujinx-based)",
+            supportedSystems: ["switch"],
+            license: "GPL-3.0; Ryujinx-based code/dependencies have separate terms",
+            requiresJIT: true,
+            isBundled: false,
+            notes: "Open-source Switch emulator for iPhone/iPad, iPhone 11 or later per its site. Ryujinx-based code and dependencies have separate terms. `atariemulator://` is reported by third-party integration work as its URL scheme; verify on device. Legal/availability/platform review still required. No firmware/keys/ROM included."
+        ),
+        CandidateCore(
             id: "ppsspp",
             name: "PPSSPP",
             kind: "PlayStation Portable",
